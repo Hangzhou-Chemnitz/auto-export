@@ -3665,12 +3665,56 @@
   <url><loc>https://hzchemnitz.cn/tools/export-port-planner.html</loc></url>
   <url><loc>https://hzchemnitz.cn/azerbaijan.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://hzchemnitz.cn/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://hzchemnitz.cn/zh/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hzchemnitz.cn/es/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hzchemnitz.cn/fr/azerbaijan.html" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://hzchemnitz.cn/ru/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hzchemnitz.cn/ar/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hzchemnitz.cn/azerbaijan.html" />
+  </url>
+  <url><loc>https://hzchemnitz.cn/zh/azerbaijan.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hzchemnitz.cn/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://hzchemnitz.cn/zh/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hzchemnitz.cn/es/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hzchemnitz.cn/fr/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://hzchemnitz.cn/ru/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hzchemnitz.cn/ar/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hzchemnitz.cn/azerbaijan.html" />
+  </url>
+  <url><loc>https://hzchemnitz.cn/es/azerbaijan.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hzchemnitz.cn/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://hzchemnitz.cn/zh/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hzchemnitz.cn/es/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hzchemnitz.cn/fr/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://hzchemnitz.cn/ru/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hzchemnitz.cn/ar/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hzchemnitz.cn/azerbaijan.html" />
+  </url>
+  <url><loc>https://hzchemnitz.cn/fr/azerbaijan.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hzchemnitz.cn/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://hzchemnitz.cn/zh/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hzchemnitz.cn/es/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hzchemnitz.cn/fr/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://hzchemnitz.cn/ru/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hzchemnitz.cn/ar/azerbaijan.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hzchemnitz.cn/azerbaijan.html" />
   </url>
   <url><loc>https://hzchemnitz.cn/ru/azerbaijan.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://hzchemnitz.cn/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://hzchemnitz.cn/zh/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hzchemnitz.cn/es/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hzchemnitz.cn/fr/azerbaijan.html" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://hzchemnitz.cn/ru/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hzchemnitz.cn/ar/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hzchemnitz.cn/azerbaijan.html" />
+  </url>
+  <url><loc>https://hzchemnitz.cn/ar/azerbaijan.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hzchemnitz.cn/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://hzchemnitz.cn/zh/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hzchemnitz.cn/es/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hzchemnitz.cn/fr/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://hzchemnitz.cn/ru/azerbaijan.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hzchemnitz.cn/ar/azerbaijan.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hzchemnitz.cn/azerbaijan.html" />
   </url>
 </urlset>
