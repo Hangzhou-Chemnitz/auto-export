@@ -8,8 +8,11 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://hzchemnitz.cn/es/spot-stock.html">
   <link rel="alternate" hreflang="en" href="https://hzchemnitz.cn/spot-stock.html">
-  <link rel="alternate" hreflang="ru" href="https://hzchemnitz.cn/ru/spot-stock.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hzchemnitz.cn/zh/spot-stock.html">
   <link rel="alternate" hreflang="es" href="https://hzchemnitz.cn/es/spot-stock.html">
+  <link rel="alternate" hreflang="fr" href="https://hzchemnitz.cn/fr/spot-stock.html">
+  <link rel="alternate" hreflang="ru" href="https://hzchemnitz.cn/ru/spot-stock.html">
+  <link rel="alternate" hreflang="ar" href="https://hzchemnitz.cn/ar/spot-stock.html">
   <link rel="alternate" hreflang="x-default" href="https://hzchemnitz.cn/spot-stock.html">
   <link rel="stylesheet" href="/site-assets/style.css">
   <link rel="stylesheet" href="/site-assets/logo.css">
@@ -48,22 +51,37 @@
     .stock-card p{font-size:14px;color:#394b56;line-height:1.6;margin:0 0 18px}
     .stock-card .card-links{display:flex;gap:10px;flex-wrap:wrap}
     .stock-card .card-links a{font-size:13px;font-weight:700;padding:10px 14px;border-radius:6px;text-decoration:none;background:#152a35;color:#fff}
+    .stock-card .card-links a.secondary{background:#fff;border:1px solid #152a35;color:#152a35}
+
+    .spot-lang{flex-wrap:wrap}
+    .featured-box>*{min-width:0;overflow-wrap:anywhere}
+    @media(max-width:820px){.featured-box{grid-template-columns:minmax(0,1fr)}}
+    .stock-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+    .notice-bar{border-left:0;border-inline-start:4px solid #152a35}
+    [dir="rtl"] .spot-hero h1,[dir="rtl"] .spot-badge,[dir="rtl"] .stock-card small{letter-spacing:normal}
+    .spot-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+    .spot-gallery img{width:100%;border-radius:8px;border:1px solid #354c5e}
+    .spot-gallery a img{border:2px solid #28a768}
+    @media(max-width:490px){.spot-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.cta-box{padding:16px}.featured-box{padding:16px}.spot-lang{gap:6px 12px}}
   </style>
 </head>
 <body>
   <div class="preview site-language-bar" dir="ltr">
     <span class="site-language-tagline">CHEMNITZ · EXPORTACIÓN MAYORISTA DESDE CHINA</span>
     <div class="spot-lang" style="margin:0">
-      <a href="/spot-stock.html">English</a>
-      <a href="/ru/spot-stock.html">Русский</a>
-      <a href="/es/spot-stock.html" aria-current="page">Español</a>
+      <a lang="en" hreflang="en" href="/spot-stock.html">English</a>
+      <a lang="zh-CN" hreflang="zh-CN" href="/zh/spot-stock.html">简体中文</a>
+      <a lang="es" hreflang="es" href="/es/spot-stock.html" aria-current="page">Español</a>
+      <a lang="fr" hreflang="fr" href="/fr/spot-stock.html">Français</a>
+      <a lang="ru" hreflang="ru" href="/ru/spot-stock.html">Русский</a>
+      <a lang="ar" hreflang="ar" href="/ar/spot-stock.html">العربية</a>
     </div>
   </div>
   <header>
     <a class="wordmark logo-mark" href="/es.html" aria-label="Chemnitz"><img src="/images/chemnitz-logo.png" alt="Chemnitz" width="1000" height="1000"></a>
     <nav aria-label="Main navigation">
       <a href="/es.html">Inicio</a>
-      <a href="/es/spot-stock.html" aria-current="page">Stock Inmediato</a>
+      <a href="/es/spot-stock.html" data-stock-nav="" aria-current="page">Stock disponible</a>
       <a href="/es/models.html">Catálogo (49)</a>
       <a href="/es/guides/guia-exportacion-autos-china-2027-iva-180-dias-vin.html">Guía 2027</a>
     </nav>
@@ -92,7 +110,7 @@
             <li><strong>Vía de exportación:</strong> Vehículos matriculados hace más de 180 días — licencia estándar directa</li>
             <li><strong>Entrega FOB puerto marítimo:</strong> FOB Shanghái, Ningbo o Nansha (desde 1 unidad o lote de 3 autos)</li>
           </ul>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px">
+          <div class="spot-gallery">
             <img src="/site-assets/media/spot-e260l/03-cockpit.jpg" alt="Mercedes E 260 L cabina" style="width:100%;border-radius:8px;border:1px solid #354c5e">
             <img src="/site-assets/media/spot-e260l/04-rear-cabin.jpg" alt="Mercedes E 260 L segunda fila" style="width:100%;border-radius:8px;border:1px solid #354c5e">
             <img src="/site-assets/media/spot-e260l/02-rear.jpg" alt="Mercedes E 260 L vista trasera" style="width:100%;border-radius:8px;border:1px solid #354c5e">
@@ -125,17 +143,43 @@
           </div>
           <div class="card-links">
             <a href="https://wa.me/8613826126147?text=Hola%20Jacky%2C%20solicito%20cotizaci%C3%B3n%20FOB%20para%20Toyota%20Corolla%20Cross%202.0%20Hybrid." target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp ↗</a>
+            <a href="/es/vehicle-config-corolla-cross.html" class="secondary">Ver especificaciones</a>
           </div>
         </article>
 
         <article class="stock-card">
           <div>
             <small>FOB SHANGHÁI / NINGBO / NANSHA</small>
-            <h3>Toyota Camry 2.0 Hybrid &amp; RAV4 Hybrid</h3>
-            <p>Nueva generación Camry 2.0 Hybrid y RAV4 2.0 Hybrid versión mercado chino. Más de 1.000 unidades Toyota entregadas a concesionarios.</p>
+            <h3>Toyota Camry 2.0 Hybrid</h3>
+            <p>Camry 2.0 Hybrid de nueva generación para el mercado chino. Más de 1.000 unidades Toyota entregadas a concesionarios.</p>
           </div>
           <div class="card-links">
-            <a href="https://wa.me/8613826126147?text=Hola%20Jacky%2C%20solicito%20cotizaci%C3%B3n%20FOB%20para%20Toyota%20Camry%20/%20RAV4%20Hybrid." target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp ↗</a>
+            <a href="https://wa.me/8613826126147?text=Hola%20Jacky%2C%20solicito%20cotizaci%C3%B3n%20FOB%20para%20Toyota%20Camry%202.0%20Hybrid." target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp ↗</a>
+            <a href="/es/vehicle-config-camry.html" class="secondary">Ver especificaciones</a>
+          </div>
+        </article>
+
+        <article class="stock-card">
+          <div>
+            <small>FOB SHANGHÁI / NINGBO / NANSHA · BAJO CONSULTA</small>
+            <h3>Toyota RAV4 / Wildlander / Frontlander</h3>
+            <p>Versiones del mercado chino. Consulte motorizaciones, configuración y disponibilidad para pedido FOB en puerto chino.</p>
+          </div>
+          <div class="card-links">
+            <a href="https://wa.me/8613826126147?text=Hola%20Jacky%2C%20%C2%BFpodr%C3%ADas%20confirmar%20la%20disponibilidad%20y%20cotizaci%C3%B3n%20FOB%20para%20Toyota%20RAV4%20%2F%20Wildlander%20%2F%20Frontlander%3F" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp ↗</a>
+            <a href="/es/vehicle-config-rav4.html" class="secondary">Ver especificaciones</a>
+          </div>
+        </article>
+
+        <article class="stock-card">
+          <div>
+            <small>FOB SHANGHÁI / NINGBO / NANSHA · BAJO CONSULTA</small>
+            <h3>Toyota Highlander 2.0T AWD (7 plazas)</h3>
+            <p>Versión 2.0T de gasolina, tracción integral y siete plazas. Consulte disponibilidad para pedido FOB en puerto chino.</p>
+          </div>
+          <div class="card-links">
+            <a href="https://wa.me/8613826126147?text=Hola%20Jacky%2C%20%C2%BFpodr%C3%ADas%20confirmar%20la%20disponibilidad%20y%20cotizaci%C3%B3n%20FOB%20para%20Toyota%20Highlander%202.0T%20AWD%20(7%20plazas)%3F" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp ↗</a>
+            <a href="/es/vehicle-config-highlander.html" class="secondary">Ver especificaciones</a>
           </div>
         </article>
       </div>

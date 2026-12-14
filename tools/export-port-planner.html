@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="/site-assets/analytics-consent.css?v=20261116">
   <script defer src="/site-assets/analytics-consent.js?v=20261116"></script>
   <script defer src="/site-assets/analytics.js?v=20261116-six"></script>
+  <script src="/site-assets/export-port-planner-locales.js?v=20261214-six"></script>
   <style>
     .planner-hero{background:#152a35;color:#fff;padding:52px 4% 44px}
     .planner-wrap{max-width:1200px;margin:0 auto}
@@ -129,6 +130,7 @@
     <a class="wordmark logo-mark" href="/" aria-label="Chemnitz"><img src="/images/chemnitz-logo.png" alt="Chemnitz" width="1000" height="1000"></a>
     <nav aria-label="Main navigation">
       <a href="/">Home</a>
+      <a href="/spot-stock.html" data-stock-nav>Spot stock</a>
       <a href="/models.html">Vehicles (49)</a>
       <a href="/footage.html">Real footage</a>
       <a href="/guides/">Policy guides</a>
@@ -146,6 +148,8 @@
           <button type="button" data-set-lang="ru">Русский</button>
           <button type="button" data-set-lang="es">Español</button>
           <button type="button" data-set-lang="ar">العربية</button>
+          <button type="button" data-set-lang="fr">Français</button>
+          <button type="button" data-set-lang="zh">中文</button>
         </div>
         <h1 id="t-hero-title">China Export Port &amp; 40HQ Millimeter Loading Calculator</h1>
         <p id="t-hero-sub">Build a single-model or mixed-model dealer batch from all 49 official China-market specifications (exact L × W × H in mm &amp; curb weight) to check 20GP / 40HQ container clearance, 6-bay border carrier slots, candidate China ports, and 2027 Notice No. 29 rules.</p>
@@ -387,6 +391,9 @@
       }
     };
 
+    const EXTRA_LOCALES = window.ChemnitzExportPortPlannerLocales || {};
+    for (const [lang, copy] of Object.entries(EXTRA_LOCALES)) if (copy.ui) UI[lang] = copy.ui;
+
     const PORTS = {
       cis_land: 'Overland border handover at Khorgos or Kashgar bonded/export yards (FCA / EXW / FOB China border) for 6-bay car-carrier pickup by your forwarder; Tianjin / Qingdao / Lianyungang sea-rail also available on request.',
       mena_sea: 'Ocean FOB or FCA handover at Nansha (Guangzhou), Ningbo, or Shanghai seaports (plus Tianjin/Qingdao depending on vehicle source plant) for 20GP / 40HQ container lashing or Ro-Ro vessel sailings to Jebel Ali, Aqaba, and Umm Qasr.',
@@ -396,7 +403,13 @@
     };
 
     let currentLang = new URLSearchParams(location.search).get('lang') || 'en';
-    if (!UI[currentLang]) currentLang = 'en';
+    if (currentLang === 'zh-CN') currentLang = 'zh';
+    if (!Object.keys(UI).includes(currentLang)) currentLang = 'en';
+    const extra = () => EXTRA_LOCALES[currentLang];
+    const say = (name, fallback, ...values) => extra()?.messages[name]
+      ?.replace(/\{(\d+)\}/g, (_, index) => values[Number(index)]) ?? fallback;
+    const modelName = model => currentLang === 'zh' && extra() ? (model.zh || model.title) : model.title;
+    const modelHref = model => extra()?.shell ? '/' + currentLang + model.slug : model.slug;
     let mode = 'exact';
     let cart = [
       { id: 'vehicle-config-rav4', qty: 2 }
@@ -411,7 +424,7 @@
       const prev = modelSelect.value;
       const filtered = MODELS.filter(m => !bFilter || m.brand === bFilter);
       modelSelect.innerHTML = filtered.map(m =>
-        `<option value="${m.id}">${m.title} (${m.dim} mm · ${m.pwr})</option>`
+        `<option value="${m.id}">${modelName(m)} (${m.dim} mm · ${m.pwr})</option>`
       ).join('');
       if (filtered.some(m => m.id === prev)) modelSelect.value = prev;
     }
@@ -421,6 +434,74 @@
       brandSelect.add(new Option(`${b} (${cnt})`, b));
     });
     rebuildModelDropdown();
+
+    const copies = Object.values(EXTRA_LOCALES);
+    const labelKeys = [...new Set(copies.flatMap(copy => Object.keys(copy.labels || {})))];
+    const ariaKeys = [...new Set(copies.flatMap(copy => Object.keys(copy.aria || {})))];
+    const optionKeys = [...new Set(copies.flatMap(copy => Object.keys(copy.options || {})))];
+    const baseLabels = labelKeys.map(id => {
+      const node = document.getElementById(id);
+      return [id, node, node.textContent];
+    });
+    const baseAria = ariaKeys.map(selector => {
+      const node = document.querySelector(selector);
+      return [selector, node, node.getAttribute('aria-label')];
+    });
+    const baseOptions = optionKeys.flatMap(id => Array.from(document.getElementById(id).options,
+      option => [id, option, option.textContent]));
+    const basePresets = Array.from(document.querySelectorAll('[data-preset]'),
+      node => [node, node.textContent]);
+    const note = document.getElementById('f-dest-note');
+    const basePlaceholder = note.placeholder;
+    const tagline = document.querySelector('.site-language-tagline');
+    const navQuote = document.querySelector('.nav-quote');
+    const baseTagline = tagline.textContent;
+    const baseNavQuote = navQuote.textContent;
+    const snapshotLink = node => [node, [node.textContent, node.getAttribute('href')]];
+    const guide = snapshotLink(document.querySelector('.site-language-bar > a'));
+    const header = Array.from(document.querySelectorAll('header nav a:not([data-stock-nav])'), snapshotLink);
+    const footer = Array.from(document.querySelectorAll('footer .footer-bottom a'), snapshotLink);
+    const stock = document.querySelector('[data-stock-nav]');
+    const stockLabels = { en: 'Spot stock', zh: '现车库存', es: 'Vehículos en stock',
+      fr: 'Véhicules en stock', ru: 'Авто в наличии', ar: 'سيارات متوفّرة' };
+    const guidePaths = {
+      es: '/es/guides/guia-exportacion-autos-china-2027-iva-180-dias-vin.html',
+      ru: '/ru/guides/eksport-avto-iz-kitaya-2027-vozvrat-nds-180-dney-vin.html',
+      ar: '/ar/guides/dalil-tasdir-alsayarat-min-alsin-2027-vin.html'
+    };
+    function showLink([node, base], copy) {
+      const [label, href] = copy || base;
+      node.textContent = label;
+      node.setAttribute('href', href);
+    }
+    let localeRendered;
+    function renderLocaleExtras() {
+      if (localeRendered === currentLang) return;
+      localeRendered = currentLang;
+      const copy = extra();
+      for (const [id, node, base] of baseLabels) node.textContent = copy?.labels?.[id] ?? base;
+      for (const [selector, node, base] of baseAria) node.setAttribute('aria-label', copy?.aria?.[selector] ?? base);
+      for (const [id, option, base] of baseOptions) option.textContent = copy?.options?.[id]?.[option.value] ?? base;
+      for (const [node, base] of basePresets) node.textContent = copy?.presets?.[node.dataset.preset] ?? base;
+      note.placeholder = copy?.notePlaceholder ?? basePlaceholder;
+      tagline.textContent = copy?.shell?.tagline ?? baseTagline;
+      navQuote.textContent = copy?.shell?.navQuote ?? baseNavQuote;
+      showLink(guide, copy?.shell?.guide);
+      header.forEach((link, i) => showLink(link, copy?.shell?.header[i]));
+      footer.forEach((link, i) => showLink(link, copy?.shell?.footer[i]));
+      stock.textContent = stockLabels[currentLang];
+      stock.setAttribute('href', (currentLang === 'en' ? '' : '/' + currentLang) + '/spot-stock.html');
+      if (guidePaths[currentLang]) {
+        for (const [link, [, baseHref]] of [guide, ...header, ...footer]) {
+          if (baseHref === '/guides/') link.setAttribute('href', guidePaths[currentLang]);
+        }
+      }
+      const selectedModel = modelSelect.value;
+      rebuildModelDropdown();
+      if (Array.from(modelSelect.options).some(option => option.value === selectedModel)) {
+        modelSelect.value = selectedModel;
+      }
+    }
 
     function expandUnits() {
       if (mode === 'quick') {
@@ -449,10 +530,10 @@
       const n = units.length;
       if (n === 0) {
         return {
-          totalL: 0, wtText: '0 kg', meterLabel: '40HQ Internal Length (12,032 mm)',
+          totalL: 0, wtText: '0 kg', meterLabel: say('emptyMeter', '40HQ Internal Length (12,032 mm)'),
           meterStat: '0 / 12,032 mm', pct: 0, cls: '',
-          meterSub: 'Add at least 1 vehicle on the left to calculate millimeter container & carrier fit.',
-          headline: 'No vehicles in batch yet.', bullets: [], hasNev: false, hasBev: false
+          meterSub: say('emptyAdd', 'Add at least 1 vehicle on the left to calculate millimeter container & carrier fit.'),
+          headline: say('emptyHeadline', 'No vehicles in batch yet.'), bullets: [], hasNev: false, hasBev: false
         };
       }
       const totalL = units.reduce((s, u) => s + u.l, 0);
@@ -461,7 +542,7 @@
       const maxL = Math.max(...units.map(u => u.l));
       const allHaveWt = units.every(u => u.wtMax);
       const sumWt = units.reduce((s, u) => s + (u.wtMax || 0), 0);
-      const wtText = allHaveWt ? `~${sumWt.toLocaleString()} kg` : (sumWt > 0 ? `>${sumWt.toLocaleString()} kg*` : 'Per VIN plate');
+      const wtText = allHaveWt ? `~${sumWt.toLocaleString()} kg` : (sumWt > 0 ? `>${sumWt.toLocaleString()} kg*` : say('perVin', 'Per VIN plate'));
       const hasNev = units.some(u => u.nev);
       const hasBev = units.some(u => u.pwr.includes('BEV'));
       const bullets = [];
@@ -471,12 +552,12 @@
       const doorHClear40 = ISO.c40_door_h - maxH;
 
       if (maxW >= 1980) {
-        bullets.push(`Wide-body mirror note: widest vehicle is ${maxW.toLocaleString()} mm vs. 2,340 mm container door (~${Math.floor(doorWClear / 2)} mm per side with mirrors folded; require experienced port lashing crew).`);
+        bullets.push(say('wideDoor', `Wide-body mirror note: widest vehicle is ${maxW.toLocaleString()} mm vs. 2,340 mm container door (~${Math.floor(doorWClear / 2)} mm per side with mirrors folded; require experienced port lashing crew).`, maxW.toLocaleString(), Math.floor(doorWClear / 2)));
       } else {
-        bullets.push(`Door width & height check: max width ${maxW.toLocaleString()} mm (leaves ${doorWClear} mm total door width clearance) and max height ${maxH.toLocaleString()} mm (leaves ${doorHClear40} mm under 40HQ 2,585 mm door).`);
+        bullets.push(say('doorCheck', `Door width & height check: max width ${maxW.toLocaleString()} mm (leaves ${doorWClear} mm total door width clearance) and max height ${maxH.toLocaleString()} mm (leaves ${doorHClear40} mm under 40HQ 2,585 mm door).`, maxW.toLocaleString(), doorWClear, maxH.toLocaleString(), doorHClear40));
       }
 
-      let meterLabel = '40HQ Internal Length Envelope (12,032 mm ISO Reference)';
+      let meterLabel = say('std40Meter', '40HQ Internal Length Envelope (12,032 mm ISO Reference)');
       let meterStat = '';
       let pct = 0;
       let cls = '';
@@ -487,25 +568,29 @@
         const carrierCap = (maxL >= 4950 || maxH >= 1750) ? 6 : 6;
         const trucks = Math.ceil(n / carrierCap);
         pct = Math.min(100, Math.round(((n % carrierCap || carrierCap) / carrierCap) * 100));
-        meterLabel = `Overland 6-Bay Border Car-Carrier Utilization (Khorgos / Kashgar)`;
-        meterStat = `${n} unit(s) → ${trucks} carrier(s)`;
+        meterLabel = say('landMeter', 'Overland 6-Bay Border Car-Carrier Utilization (Khorgos / Kashgar)');
+        meterStat = say('landStat', `${n} unit(s) → ${trucks} carrier(s)`, n, trucks);
         meterSub = n < 6
-          ? `Uses ${n} of 6 standard carrier bays (${6 - n} bay(s) open — ship via consolidated border carrier or add ${6 - n} unit(s) for a dedicated full truck).`
-          : `Fills ${Math.floor(n / 6)} dedicated 6-bay border car-carrier(s)` + (n % 6 ? ` plus ${n % 6} consolidated bay(s).` : ' with zero wasted slots.');
-        headline = `Overland Primary Plan: ${n < 6 ? 'Consolidated 6-Bay Carrier (' + n + '/6 slots)' : trucks + '× 6-Bay Border Car-Carrier'} at Khorgos / Kashgar (Ocean container check also shown below).`;
+          ? say('landPartial', `Uses ${n} of 6 standard carrier bays (${6 - n} bay(s) open — ship via consolidated border carrier or add ${6 - n} unit(s) for a dedicated full truck).`, n, 6 - n)
+          : say('landFull', `Fills ${Math.floor(n / 6)} dedicated 6-bay border car-carrier(s)`, Math.floor(n / 6)) +
+            (n % 6 ? say('landMore', ` plus ${n % 6} consolidated bay(s).`, n % 6) : say('landNone', ' with zero wasted slots.'));
+        const landPlan = n < 6
+          ? say('landConsolidated', 'Consolidated 6-Bay Carrier (' + n + '/6 slots)', n)
+          : say('landDedicated', trucks + '× 6-Bay Border Car-Carrier', trucks);
+        headline = say('landTitle', `Overland Primary Plan: ${landPlan} at Khorgos / Kashgar (Ocean container check also shown below).`, landPlan);
       }
 
       if (n === 1) {
         const rem20 = ISO.c20_len - totalL;
         if (corridor !== 'cis_land') {
-          meterLabel = '20GP Container Internal Length (5,898 mm ISO Reference)';
+          meterLabel = say('m20', '20GP Container Internal Length (5,898 mm ISO Reference)');
           pct = Math.min(100, Math.round((totalL / ISO.c20_len) * 100));
           cls = totalL <= ISO.c20_safe ? '' : 'warn';
           meterStat = `${totalL.toLocaleString()} / 5,898 mm (${pct}%)`;
-          meterSub = `Leaves ${rem20.toLocaleString()} mm longitudinal buffer for wheel chocks & lashing straps; 20GP door height margin: ${doorHClear20} mm.`;
-          headline = `1-Unit Trial Fit: Fits 1× 20GP container (${totalL.toLocaleString()} mm car in 5,898 mm box), Ro-Ro single slot, or 1 consolidated border carrier bay.`;
+          meterSub = say('m20buffer', `Leaves ${rem20.toLocaleString()} mm longitudinal buffer for wheel chocks & lashing straps; 20GP door height margin: ${doorHClear20} mm.`, rem20.toLocaleString(), doorHClear20);
+          headline = say('singleResult', `1-Unit Trial Fit: Fits 1× 20GP container (${totalL.toLocaleString()} mm car in 5,898 mm box), Ro-Ro single slot, or 1 consolidated border carrier bay.`, totalL.toLocaleString());
         }
-        bullets.push(`Tip: Shipping 2 units inside 1× 40HQ often lowers ocean freight per car compared with a single 20GP — click "+1" to compare.`);
+        bullets.push(say('tip', 'Tip: Shipping 2 units inside 1× 40HQ often lowers ocean freight per car compared with a single 20GP — click "+1" to compare.'));
       } else if (n === 2) {
         const rem40 = ISO.c40_len - totalL;
         if (corridor !== 'cis_land') {
@@ -513,19 +598,22 @@
           meterStat = `${totalL.toLocaleString()} / 12,032 mm (${pct}%)`;
           if (totalL <= ISO.c40_flat2_safe) {
             cls = '';
-            meterSub = `PASS (Flat 2-Car Load): ${rem40.toLocaleString()} mm total buffer remaining for front/middle/rear lashing inside 1× 40HQ.`;
-            headline = `Recommended Ocean Plan: 1× 40HQ High-Cube Container (2-car flat floor load — ${totalL.toLocaleString()} mm total length).`;
+            meterSub = say('flatPass', `PASS (Flat 2-Car Load): ${rem40.toLocaleString()} mm total buffer remaining for front/middle/rear lashing inside 1× 40HQ.`, rem40.toLocaleString());
+            headline = say('flatHeadline', `Recommended Ocean Plan: 1× 40HQ High-Cube Container (2-car flat floor load — ${totalL.toLocaleString()} mm total length).`, totalL.toLocaleString());
           } else if (totalL <= ISO.c40_flat2_tight) {
             cls = 'warn';
-            meterSub = `TIGHT BUFFER: Only ${rem40} mm left inside 12,032 mm — forwarder must confirm exact bumper & lashing clearance before booking 1× 40HQ.`;
-            headline = `Tight 2-Car 40HQ Load (${totalL.toLocaleString()} mm): Require forwarder pre-confirmation or compare Ro-Ro / 6-bay carrier.`;
+            meterSub = say('tightBuffer', `TIGHT BUFFER: Only ${rem40} mm left inside 12,032 mm — forwarder must confirm exact bumper & lashing clearance before booking 1× 40HQ.`, rem40);
+            headline = say('tightHeadline', `Tight 2-Car 40HQ Load (${totalL.toLocaleString()} mm): Require forwarder pre-confirmation or compare Ro-Ro / 6-bay carrier.`, totalL.toLocaleString());
           } else {
             cls = 'over';
-            meterSub = `EXCEEDS SAFE FLAT LIMIT (${totalL.toLocaleString()} mm vs. 12,032 mm) — split across 2× 20GP / Ro-Ro slots.`;
-            headline = `Length Exceeds Safe 2-Car 40HQ Flat Load: Quote Ro-Ro slots or separate containers.`;
+            meterSub = say('flatOver', `EXCEEDS SAFE FLAT LIMIT (${totalL.toLocaleString()} mm vs. 12,032 mm) — split across 2× 20GP / Ro-Ro slots.`, totalL.toLocaleString());
+            headline = say('flatOverTitle', 'Length Exceeds Safe 2-Car 40HQ Flat Load: Quote Ro-Ro slots or separate containers.');
           }
         } else {
-          bullets.push(`If routed by sea instead: 2 units = ${totalL.toLocaleString()} mm vs. 12,032 mm 40HQ (${totalL <= ISO.c40_flat2_safe ? 'fits 1× 40HQ flat load with ' + rem40 + ' mm buffer' : 'tight/exceeds flat load'}).`);
+          const fit = totalL <= ISO.c40_flat2_safe
+            ? say('seaTwoFit', 'fits 1× 40HQ flat load with ' + rem40 + ' mm buffer', rem40)
+            : say('seaTwoOver', 'tight/exceeds flat load');
+          bullets.push(say('seaTwo', `If routed by sea instead: 2 units = ${totalL.toLocaleString()} mm vs. 12,032 mm 40HQ (${fit}).`, totalL.toLocaleString(), fit));
         }
       } else if (n === 3) {
         const canRack3 = (totalL <= ISO.rack3_max_sum_l) && (maxH <= ISO.rack3_max_h) && (maxW <= ISO.rack3_max_w);
@@ -535,21 +623,24 @@
           pct = Math.min(100, Math.round((totalL / ISO.rack3_max_sum_l) * 100));
           cls = canRack3 ? 'warn' : 'over';
           meterLabel = canRack3
-            ? '40HQ 3-Car Angled-Rack Envelope (~14,180 mm Overlapped Length)'
-            : 'Flat 40HQ Limit Exceeded (3 Units Cannot Load Flat in 1× 40HQ)';
-          meterStat = `${totalL.toLocaleString()} mm combined (3 cars)`;
+            ? say('rackMeter', '40HQ 3-Car Angled-Rack Envelope (~14,180 mm Overlapped Length)')
+            : say('rackOverMeter', 'Flat 40HQ Limit Exceeded (3 Units Cannot Load Flat in 1× 40HQ)');
+          meterStat = say('rackStat', `${totalL.toLocaleString()} mm combined (3 cars)`, totalL.toLocaleString());
           if (canRack3) {
-            meterSub = `Max height ${maxH} mm (<= 1,660 mm ceiling rule) & combined length ${totalL.toLocaleString()} mm allow forwarder evaluation for 1× 40HQ angled steel-rack (斜架) loading!`;
-            headline = `3-Unit Options: (A) Ask port forwarder to verify 1× 40HQ 3-car angled steel-rack, OR (B) Safe flat split: 1× 40HQ (2 cars: ${pairL.toLocaleString()} mm) + 1× 20GP (1 car: ${sortedByL[0].l.toLocaleString()} mm), or add 1 car for 2× 40HQ.`;
+            meterSub = say('rackBuffer', `Max height ${maxH} mm (<= 1,660 mm ceiling rule) & combined length ${totalL.toLocaleString()} mm allow forwarder evaluation for 1× 40HQ angled steel-rack (斜架) loading!`, maxH, totalL.toLocaleString());
+            headline = say('rackTitle', `3-Unit Options: (A) Ask port forwarder to verify 1× 40HQ 3-car angled steel-rack, OR (B) Safe flat split: 1× 40HQ (2 cars: ${pairL.toLocaleString()} mm) + 1× 20GP (1 car: ${sortedByL[0].l.toLocaleString()} mm), or add 1 car for 2× 40HQ.`, pairL.toLocaleString(), sortedByL[0].l.toLocaleString());
           } else {
             const reason = maxH > ISO.rack3_max_h
-              ? `max roof height ${maxH} mm exceeds ~1,660 mm angled-rack ceiling clearance inside 40HQ (2,698 mm internal height)`
-              : `combined length ${totalL.toLocaleString()} mm / width ${maxW} mm exceeds 3-car rack geometry`;
-            meterSub = `3-car single-40HQ rack NOT recommended because ${reason}.`;
-            headline = `Recommended Split: 1× 40HQ flat (${pairL.toLocaleString()} mm for 2 units) + 1× 20GP (${sortedByL[0].l.toLocaleString()} mm for 1 unit), Ro-Ro, OR add a 4th vehicle to fill 2× 40HQ flat!`;
+              ? say('rackHigh', `max roof height ${maxH} mm exceeds ~1,660 mm angled-rack ceiling clearance inside 40HQ (2,698 mm internal height)`, maxH)
+              : say('rackGeometry', `combined length ${totalL.toLocaleString()} mm / width ${maxW} mm exceeds 3-car rack geometry`, totalL.toLocaleString(), maxW);
+            meterSub = say('rackNot', `3-car single-40HQ rack NOT recommended because ${reason}.`, reason);
+            headline = say('rackSplit', `Recommended Split: 1× 40HQ flat (${pairL.toLocaleString()} mm for 2 units) + 1× 20GP (${sortedByL[0].l.toLocaleString()} mm for 1 unit), Ro-Ro, OR add a 4th vehicle to fill 2× 40HQ flat!`, pairL.toLocaleString(), sortedByL[0].l.toLocaleString());
           }
         } else {
-          bullets.push(`3 units fill exactly 50% of a 6-bay Khorgos/Kashgar carrier; for sea routing, ${canRack3 ? 'candidate for 1× 40HQ angled rack (max H ' + maxH + ' mm)' : 'plan 1× 40HQ + 1× 20GP (SUV height ' + maxH + ' mm precludes 3-car rack)'}.`);
+          const fit = canRack3
+            ? say('landThreeFit', 'candidate for 1× 40HQ angled rack (max H ' + maxH + ' mm)', maxH)
+            : say('landThreeOver', 'plan 1× 40HQ + 1× 20GP (SUV height ' + maxH + ' mm precludes 3-car rack)', maxH);
+          bullets.push(say('landThree', `3 units fill exactly 50% of a 6-bay Khorgos/Kashgar carrier; for sea routing, ${fit}.`, fit));
         }
       } else {
         const sorted = [...units].sort((a, b) => b.l - a.l);
@@ -566,27 +657,29 @@
           }
         }
         const planParts = [];
-        if (bins40.length) planParts.push(`${bins40.length}× 40HQ (2-car flat load each)`);
-        if (singles20.length) planParts.push(`${singles20.length}× 20GP (single-car)`);
+        if (bins40.length) planParts.push(say('plan40', `${bins40.length}× 40HQ (2-car flat load each)`, bins40.length));
+        if (singles20.length) planParts.push(say('plan20', `${singles20.length}× 20GP (single-car)`, singles20.length));
         const planStr = planParts.join(' + ');
         if (corridor !== 'cis_land') {
           const busiest = bins40.length ? (bins40[0][0].l + bins40[0][1].l) : sorted[0].l;
           const denom = bins40.length ? ISO.c40_len : ISO.c20_len;
           pct = Math.min(100, Math.round((busiest / denom) * 100));
           cls = '';
-          meterLabel = bins40.length ? 'Tightest 40HQ Pair Length Utilization (12,032 mm ISO)' : '20GP Utilization';
+          meterLabel = bins40.length
+            ? say('tightest', 'Tightest 40HQ Pair Length Utilization (12,032 mm ISO)')
+            : say('f20Util', '20GP Utilization');
           meterStat = `${busiest.toLocaleString()} / ${denom.toLocaleString()} mm (${pct}%)`;
-          meterSub = `Multi-unit flat allocation: ${planStr}, or compare Ro-Ro batch booking / ${Math.ceil(n / 6)}× 6-bay overland carrier(s).`;
-          headline = `Multi-Unit Batch Plan (${n} Cars): ${planStr} (zero angled-rack risk), or Ro-Ro lot booking.`;
+          meterSub = say('manyBuffer', `Multi-unit flat allocation: ${planStr}, or compare Ro-Ro batch booking / ${Math.ceil(n / 6)}× 6-bay overland carrier(s).`, planStr, Math.ceil(n / 6));
+          headline = say('manyPlan', `Multi-Unit Batch Plan (${n} Cars): ${planStr} (zero angled-rack risk), or Ro-Ro lot booking.`, n, planStr);
         } else {
-          bullets.push(`Ocean container equivalent if needed: ${planStr}.`);
+          bullets.push(say('equiv', `Ocean container equivalent if needed: ${planStr}.`, planStr));
         }
       }
 
       if (hasNev && corridor !== 'cis_land') {
-        bullets.push(`Ocean Dangerous-Goods Check: Batch includes EV/PHEV — seaport booking requires UN 3171 / UN 3166 battery declaration & carrier SOC threshold check.`);
+        bullets.push(say('danger', 'Ocean Dangerous-Goods Check: Batch includes EV/PHEV — seaport booking requires UN 3171 / UN 3166 battery declaration & carrier SOC threshold check.'));
       } else if (!hasNev) {
-        bullets.push(`Powertrain Loading Advantage: Selected batch is pure Petrol / Non-plug-in Hybrid (HEV) — no UN 3171 battery-EV ocean dangerous-goods surcharge.`);
+        bullets.push(say('loadingAdv', 'Powertrain Loading Advantage: Selected batch is pure Petrol / Non-plug-in Hybrid (HEV) — no UN 3171 battery-EV ocean dangerous-goods surcharge.'));
       }
 
       return { totalL, wtText, meterLabel, meterStat, pct, cls, meterSub, headline, bullets, hasNev, hasBev };
@@ -595,23 +688,25 @@
     function renderBatchList() {
       const box = document.getElementById('batch-list');
       if (!cart.length) {
-        box.innerHTML = '<div class="batch-item"><span style="color:#667079">Batch is empty — pick a model above and click + Add.</span></div>';
+        box.innerHTML = '<div class="batch-item"><span style="color:#667079">' +
+          say('batchEmpty', 'Batch is empty — pick a model above and click + Add.') + '</span></div>';
         return;
       }
       box.innerHTML = cart.map((row, idx) => {
         const m = BY_ID[row.id];
-        const wtInfo = m.wtMax ? `~${m.wtMax} kg` : 'wt per trim';
+        const wtInfo = m.wtMax ? `~${m.wtMax} kg` : say('perTrim', 'wt per trim');
+        const dims = `${m.l.toLocaleString()}×${m.w.toLocaleString()}×${m.h.toLocaleString()}`;
         return `<div class="batch-item">
           <div>
-            <strong>${row.qty}× <a href="${m.slug}" target="_blank" rel="noopener" style="color:#152a35;text-decoration:underline">${m.title}</a></strong>
+            <strong>${row.qty}× <a href="${modelHref(m)}" target="_blank" rel="noopener" style="color:#152a35;text-decoration:underline">${modelName(m)}</a></strong>
             <span class="pwr-pill ${m.nev ? 'nev' : ''}">${m.pwr}</span>
-            <div class="batch-meta">Official max: ${m.l.toLocaleString()}×${m.w.toLocaleString()}×${m.h.toLocaleString()} mm · ${wtInfo}</div>
+            <div class="batch-meta">${say('officialMax', `Official max: ${dims} mm · ${wtInfo}`, dims, wtInfo)}</div>
           </div>
           <div class="batch-ctrls">
-            <button type="button" class="qty-step" data-act="dec" data-idx="${idx}" aria-label="Decrease">−</button>
+            <button type="button" class="qty-step" data-act="dec" data-idx="${idx}" aria-label="${say('dec', 'Decrease')}">−</button>
             <span style="min-width:20px;text-align:center;font-weight:700">${row.qty}</span>
-            <button type="button" class="qty-step" data-act="inc" data-idx="${idx}" aria-label="Increase">+</button>
-            <button type="button" class="rm-btn" data-act="rm" data-idx="${idx}" aria-label="Remove">✕</button>
+            <button type="button" class="qty-step" data-act="inc" data-idx="${idx}" aria-label="${say('inc', 'Increase')}">+</button>
+            <button type="button" class="rm-btn" data-act="rm" data-idx="${idx}" aria-label="${say('rm', 'Remove')}">✕</button>
           </div>
         </div>`;
       }).join('');
@@ -620,8 +715,14 @@
     function render() {
       const t = UI[currentLang];
       document.documentElement.dir = t.dir;
-      document.documentElement.lang = currentLang;
-      document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b.dataset.setLang === currentLang));
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : currentLang;
+      document.querySelectorAll('[data-set-lang]').forEach(b => {
+        const active = b.dataset.setLang === currentLang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+        b.disabled = !UI[b.dataset.setLang];
+      });
+      renderLocaleExtras();
       document.getElementById('t-hero-title').textContent = t.heroTitle;
       document.getElementById('t-hero-sub').textContent = t.heroSub;
       document.getElementById('t-step-title').textContent = t.stepTitle;
@@ -654,7 +755,8 @@
       const units = expandUnits();
       const res = analyzeUnits(units, corridor);
 
-      document.getElementById('k-units-val').textContent = `${units.length} ${units.length === 1 ? 'Car' : 'Cars'}`;
+      document.getElementById('k-units-val').textContent = say(units.length === 1 ? 'unitsOne' : 'unitsMany',
+        `${units.length} ${units.length === 1 ? 'Car' : 'Cars'}`, units.length);
       document.getElementById('k-len-val').textContent = `${res.totalL.toLocaleString()} mm`;
       document.getElementById('k-wt-val').textContent = res.wtText;
 
@@ -669,43 +771,45 @@
       const loadUl = document.getElementById('r-load-bullets');
       loadUl.innerHTML = res.bullets.map(b => `<li>${b}</li>`).join('');
 
-      document.getElementById('r-port-body').textContent = PORTS[corridor];
+      document.getElementById('r-port-body').textContent = extra()?.ports[corridor] ?? PORTS[corridor];
 
       const regItems = [
-        'Pre-payment physical VIN check: For verified unreserved in-stock cars, your appointed forwarder in China may inspect the vehicle and 17-digit VIN even before deposit; for factory/order-sourced units, full forwarder inspection applies prior to balance settlement.',
-        'Port-specific pricing rule: We quote whichever China port you nominate — always compare supplier offers on the exact same handover port.'
+        say('regVin', 'Pre-payment physical VIN check: For verified unreserved in-stock cars, your appointed forwarder in China may inspect the vehicle and 17-digit VIN even before deposit; for factory/order-sourced units, full forwarder inspection applies prior to balance settlement.'),
+        say('regPort', 'Port-specific pricing rule: We quote whichever China port you nominate — always compare supplier offers on the exact same handover port.')
       ];
       if (path === 'used_180' || path === 'compare') {
-        regItems.push('Notice Shang Mao Han [2025] No. 648: Genuine >180-day registered used cars process via used-vehicle export licensing matched to original Chinese registration records, whereas <=180-day cars require an OEM-stamped after-sales confirmation.');
+        regItems.push(say('regUsed', 'Notice Shang Mao Han [2025] No. 648: Genuine >180-day registered used cars process via used-vehicle export licensing matched to original Chinese registration records, whereas <=180-day cars require an OEM-stamped after-sales confirmation.'));
       }
       if (path === 'new_oem' || path === 'compare') {
-        regItems.push('OEM / New-vehicle channel: Confirm exact contracting entity, export licence pathway, and factory colour dispatch lead time per order.');
+        regItems.push(say('regNew', 'OEM / New-vehicle channel: Confirm exact contracting entity, export licence pathway, and factory colour dispatch lead time per order.'));
       }
       document.getElementById('r-reg-list').innerHTML = regItems.map(x => `<li>${x}</li>`).join('');
 
       const alertBox = document.getElementById('r-alert');
       if (res.hasNev) {
-        alertBox.textContent = '2027 Tax Rebate Alert (MOF/STA Announcement 2026 No. 29): Your batch includes NEV (BEV/PHEV/EREV) units — effective April 1, 2027, China VAT export rebates on 67 NEV tariff codes drop from 13% to 9% strictly by the Customs Export Date (出口日期)' + (res.hasBev ? ', plus EV export licensing under Announcement 2025 No. 54.' : '.') + ' Lock Q1 port & customs schedules early.';
+        alertBox.textContent = say('alertNev', '2027 Tax Rebate Alert (MOF/STA Announcement 2026 No. 29): Your batch includes NEV (BEV/PHEV/EREV) units — effective April 1, 2027, China VAT export rebates on 67 NEV tariff codes drop from 13% to 9% strictly by the Customs Export Date (出口日期)') +
+          (res.hasBev ? say('alertBev', ', plus EV export licensing under Announcement 2025 No. 54.') : (currentLang === 'zh' && extra() ? '。' : '.')) +
+          say('alertEarly', ' Lock Q1 port & customs schedules early.');
       } else {
-        alertBox.textContent = '2027 Policy Check: Selected Petrol / Non-plug-in Hybrid (HEV) models are outside the 67 NEV tariff lines of Announcement 2026 No. 29. Import duties, VAT, utilization fees, age rules, and homologation at destination must be verified with your licensed local customs broker.';
+        alertBox.textContent = say('alertNonNev', '2027 Policy Check: Selected Petrol / Non-plug-in Hybrid (HEV) models are outside the 67 NEV tariff lines of Announcement 2026 No. 29. Import duties, VAT, utilization fees, age rules, and homologation at destination must be verified with your licensed local customs broker.');
       }
 
       const batchDesc = mode === 'exact'
-        ? cart.map(r => `${r.qty}x ${BY_ID[r.id].title} (${BY_ID[r.id].l}x${BY_ID[r.id].w}x${BY_ID[r.id].h}mm)`).join('; ')
+        ? cart.map(r => `${r.qty}x ${modelName(BY_ID[r.id])} (${BY_ID[r.id].l}x${BY_ID[r.id].w}x${BY_ID[r.id].h}mm)`).join('; ')
         : `${units.length}x ${document.getElementById('f-segment').selectedOptions[0].text}`;
 
       const mailLines = [
-        'B2B Export Port & Millimeter Container Inquiry (hzchemnitz.cn)',
-        'Selected Batch: ' + (batchDesc || 'Pending selection'),
-        'Combined Length: ' + res.totalL.toLocaleString() + ' mm | Est. Weight: ' + res.wtText,
-        'Calculated Plan: ' + res.headline,
-        'Corridor: ' + document.getElementById('f-corridor').selectedOptions[0].text,
-        'Export Pathway: ' + document.getElementById('f-pathway').selectedOptions[0].text
+        say('mailTitle', 'B2B Export Port & Millimeter Container Inquiry (hzchemnitz.cn)'),
+        say('mailVehicles', 'Selected Batch: ') + (batchDesc || say('pending', 'Pending selection')),
+        say('mailTotals', 'Combined Length: ' + res.totalL.toLocaleString() + ' mm | Est. Weight: ' + res.wtText, res.totalL.toLocaleString(), res.wtText),
+        say('mailPlan', 'Calculated Plan: ') + res.headline,
+        say('mailRoute', 'Corridor: ') + document.getElementById('f-corridor').selectedOptions[0].text,
+        say('mailPath', 'Export Pathway: ') + document.getElementById('f-pathway').selectedOptions[0].text
       ];
-      if (destNote) mailLines.push('Destination / Note: ' + destNote);
+      if (destNote) mailLines.push(say('mailNote', 'Destination / Note: ') + destNote);
       document.getElementById('btn-mail').setAttribute(
         'href',
-        'mailto:jacky@hzchemnitz-export.com?subject=' + encodeURIComponent('B2B Port & 40HQ Quotation Inquiry') + '&body=' + encodeURIComponent(mailLines.join('\n'))
+        'mailto:jacky@hzchemnitz-export.com?subject=' + encodeURIComponent(say('mailSubject', 'B2B Port & 40HQ Quotation Inquiry')) + '&body=' + encodeURIComponent(mailLines.join('\n'))
       );
     }
 
@@ -761,7 +865,7 @@
     document.getElementById('tab-exact').addEventListener('click', () => { mode = 'exact'; render(); });
     document.getElementById('tab-quick').addEventListener('click', () => { mode = 'quick'; render(); });
     document.querySelectorAll('[data-set-lang]').forEach(btn => {
-      btn.addEventListener('click', () => { currentLang = btn.dataset.setLang; render(); });
+      btn.addEventListener('click', () => { if (UI[btn.dataset.setLang]) { currentLang = btn.dataset.setLang; render(); } });
     });
     ['f-corridor','f-qty','f-segment','f-pathway','f-dest-note','f-advisor'].forEach(id => {
       document.getElementById(id).addEventListener('change', render);
@@ -775,17 +879,17 @@
       const res = analyzeUnits(units, corridor);
       const destNote = document.getElementById('f-dest-note').value.trim();
       const batchStr = mode === 'exact'
-        ? cart.map(r => `${r.qty}x ${BY_ID[r.id].title} (${BY_ID[r.id].l}×${BY_ID[r.id].w}×${BY_ID[r.id].h}mm)`).join(', ')
+        ? cart.map(r => `${r.qty}x ${modelName(BY_ID[r.id])} (${BY_ID[r.id].l}×${BY_ID[r.id].w}×${BY_ID[r.id].h}mm)`).join(', ')
         : `${units.length}x ${document.getElementById('f-segment').selectedOptions[0].text}`;
       const lines = [
-        'Hello Chemnitz, I configured a batch on the Port & 40HQ Calculator and would like a quotation:',
-        '- Vehicles: ' + (batchStr || 'Please advise'),
-        '- Total length / weight: ' + res.totalL.toLocaleString() + ' mm / ' + res.wtText,
-        '- Loading plan: ' + res.headline,
-        '- Route: ' + document.getElementById('f-corridor').selectedOptions[0].text,
-        '- Pathway: ' + document.getElementById('f-pathway').selectedOptions[0].text
+        say('waIntro', 'Hello Chemnitz, I configured a batch on the Port & 40HQ Calculator and would like a quotation:'),
+        say('waVehicles', '- Vehicles: ') + (batchStr || say('advise', 'Please advise')),
+        say('waTotals', '- Total length / weight: ' + res.totalL.toLocaleString() + ' mm / ' + res.wtText, res.totalL.toLocaleString(), res.wtText),
+        say('waPlan', '- Loading plan: ') + res.headline,
+        say('waRoute', '- Route: ') + document.getElementById('f-corridor').selectedOptions[0].text,
+        say('waPath', '- Pathway: ') + document.getElementById('f-pathway').selectedOptions[0].text
       ];
-      if (destNote) lines.push('- Destination / note: ' + destNote);
+      if (destNote) lines.push(say('waNote', '- Destination / note: ') + destNote);
       window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });
 
