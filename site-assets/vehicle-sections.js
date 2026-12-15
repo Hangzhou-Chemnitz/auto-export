@@ -14,7 +14,7 @@ export function addSections({id,name,zh,presale=false}){
  ['交付时间','Delivery timing',presale?'预售车型，供货与交付排期尚需确认，不适用常规备车时效。':'15天左右，实际按车辆准备情况与承运排期确认。',presale?'Presale model: supply and delivery scheduling need confirmation; standard preparation timelines do not apply.':'Around 15 days; actual timing is subject to vehicle readiness and carrier schedules.'],
  ['贸易条款','Trade terms','现有官网涉及 FOB / EXW；具体适用条款和费用范围以报价及合同为准。','The existing site references FOB / EXW; the quotation and contract define applicable terms and costs.'],
  ['提供的文件','Documents provided','商业发票、装箱单、提单、原产地证书、出口许可证、合格证书。','Commercial invoice, packing list, bill of lading, certificate of origin, export licence and certificate of conformity.'],
- ['付款条款','Payment terms','30%定金，70%尾款。','30% deposit, 70% balance.'],
+ ['付款条款','Payment terms','付款方式和付款节点依具体车型及现车或预订状态确定，并在书面销售合同中约定。定金实际到账后确认留车，按合同约定结清款项后安排向买方指定的货代交车。',"Payment structure and milestones depend on the specific model, stock or pre-order status, and are confirmed in the written sales contract (a vehicle is reserved upon confirmed receipt of deposit, and handover to the buyer's forwarder is arranged after settlement per contract terms)."],
  ['认证与合规','Certification & compliance','按具体车辆与目的地逐项核实，不预先承诺 GCC / EAC 等认证。','Verify for the specific vehicle and destination; GCC / EAC certification is not assumed.']];
  entries.forEach(([cn,en,a,b],i)=>{const item=el('article');item.append(el('span',String(i+1).padStart(2,'0'),'trade-number'),el('h3',t(cn,en)),el('p',t(a,b)));trade.append(item)});block.append(trade);
  const faqArea=el('section','','faq-quote-grid');faqArea.id='model-faq';const faq=createModelFaq({id,name,zh});

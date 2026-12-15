@@ -348,12 +348,12 @@
           },
           {
             "label": {
-              "zh": "高通骁龙8295芯片",
-              "en": "Qualcomm Snapdragon 8295 cockpit chipset"
+              "zh": "高通骁龙芯片",
+              "en": "Qualcomm Snapdragon cockpit chipset"
             },
             "status": "standard",
             "officialValue": "●",
-            "sourceRow": "高通骁龙8295芯片"
+            "sourceRow": "高通骁龙芯片"
           },
           {
             "label": {

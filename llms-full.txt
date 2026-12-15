@@ -55,6 +55,11 @@ All summaries below cite official Chinese government notices for China-side expo
 - **Guide URLs**: `https://hzchemnitz.cn/guides/peru-chancay-port-china-new-car-fob-guide.html` (EN) · `https://hzchemnitz.cn/es/guides/guia-fob-china-puerto-chancay-peru-autos-nuevos.html` (ES)
 - **Core Boundary**: Direct Shanghai-to-Chancay sailings cut maritime transit to roughly 23–30 days via Ro-Ro, foldable-rack multipurpose vessels, and 40HQ containers. Because Peru enforces strict used-car age limits and high used-car ISC excise penalties, Chemnitz focuses exclusively on brand-new vehicles (hybrids/PHEVs) under Shanghai/Nansha FOB for Peru inquiries; all Peru MTC homologación, SUNAT customs clearance, tariffs, ISC, IGV, and Percepción remain strictly with the local Peruvian importer.
 
+### H. Comparing China vehicle export quotes
+- [Why do export quotes differ? (EN)](https://hzchemnitz.cn/guides/why-china-car-export-quotes-differ-checklist.html) · [Как сравнить цены на один и тот же автомобиль? (RU)](https://hzchemnitz.cn/ru/guides/why-china-car-export-quotes-differ-checklist.html)
+- Match model year and trim, quantity, new-car or used-vehicle export route, currency, validity and the buyer’s named place in China with EXW, FCA or FOB. Check the car price, inland transport, licence and channel fees, export declaration, storage and handover line by line. The buyer arranges onward freight and destination clearance, certification and taxes.
+- For confirmed stock, the buyer’s forwarder may inspect the car and verify the 17-character VIN before the deposit. For a pre-order, sign first and add the real VIN after allocation. The written contract sets payment milestones. Reservation follows receipt of the deposit. Handover follows settlement under the contract. The China export declaration follows handover.
+
 ## 4. Frequently Asked B2B Questions (Citation-Ready)
 
 - **Q: Can my freight forwarder inspect the car in China before I pay?**
