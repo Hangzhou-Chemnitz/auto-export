@@ -13,6 +13,47 @@ const defaultHeading=heading.textContent,defaultIntro=intro.textContent;
 const names={Toyota:'丰田',Nissan:'日产',Volkswagen:'大众',Geely:'吉利',Changan:'长安',Chery:'奇瑞',Jetour:'捷途',Zeekr:'极氪',Honda:'本田',Hyundai:'现代',Kia:'起亚',Audi:'奥迪',AION:'广汽埃安'};
 const typeNames={Sedan:'轿车',Hatchback:'两厢车',SUV:'SUV',MPV:'MPV'};
 const bodyStyles=Object.keys(typeNames);
+// Search spellings only. Overseas names never change the card, trim or destination URL.
+const brandSpellings={
+ Toyota:['Тойота','Тоёта'], Volkswagen:['Фольксваген','VW'], JETTA:['Джетта'],
+ Geely:['Джили','Джили Авто'], Zeekr:['Зикр'], Nissan:['Ниссан','Нисан'], Kia:['Киа'],
+ Hyundai:['Хендай','Хундай','Хендэ'], Jetour:['Джетур'], Audi:['Ауди'], Honda:['Хонда'],
+ Chery:['Чери'], MG:['МГ','Эм Джи'], Changan:['Чанган'], AION:['Айон','Аион','GAC AION','ГАК Аион']
+};
+const modelSpellings={
+ RAV4:['РАВ4'], Corolla:['Королла'], 'Corolla Cross':['Королла Кросс'], Camry:['Камри','Кэмри'],
+ Highlander:['Хайлендер'], Frontlander:['Фронтлендер'], Granvia:['Гранвия'], bZ3:['БЗ3'],
+ 'Teramont Pro':['Терамонт Про'], 'Tharu XR':['Тару XR'], 'T-Roc':['Ти Рок','Т Рок'], Golf:['Гольф'],
+ 'Jetta VS5':['VS5','ВС5','Джетта VS5'], Coolray:['Кулрей','Кулрэй'], Boyue:['Боюэ'],
+ 'Xingyue L':['Monjaro','Монджаро','Монжаро','Синъюэ L','星越L'],
+ 'Xingyue L PLUS':['Monjaro','Монджаро','Монжаро','Monjaro Plus','Монджаро Плюс','Монджаро Plus','Синъюэ L Плюс'],
+ Niuzai:['Нюцзай'], 'Galaxy M9':['Галакси M9','Галакси М9'], '9X':['9Х'],
+ Teana:['Теана'], N7:['Н7'], N6:['Н6'], Qashqai:['Кашкай'], 'X-Trail':['Икс Трейл','Х Трейл'],
+ NX8:['НХ8'], Sylphy:['Сильфи'], Seltos:['Селтос'], KX1:['КХ1'], K3:['К3'], K5:['К5'],
+ Sportage:['Спортейдж','Спортаж'], Elantra:['Элантра'], Dashing:['Дашинг'], X70:['Х70'],
+ 'Traveler 7':['Травелер 7'], 'Free Rider 7':['Фри Райдер 7'], Q5L:['Ку5Л'], Q3:['Ку3'], A5L:['А5Л'],
+ 'CR-V':['СРВ','Си Ар Ви'], 'Tiggo 3X':['Тигго 3Х','Тигго 3X'], 'Tiggo 5X':['Тигго 5Х','Тигго 5X'],
+ MG5:['МГ5','5'], 'CS55 PLUS':['CS55 Плюс','ЦС55 Плюс'], 'CS75 PLUS':['CS75 Плюс','ЦС75 Плюс'],
+ 'X5 PLUS':['Х5 Плюс','X5 Плюс'], 'AION i60':['i60','И60'], 'AION Y':['Y','У']
+};
+const searchKey=value=>value.normalize('NFKC').toLowerCase().replace(/ё/g,'е').replace(/[\s_\p{Pd}]+/gu,'');
+function searchIndex(m){
+ const brands=[m.brand,m.brandGroup,names[m.brand],...(brandSpellings[m.brand]||[])].filter(Boolean).map(searchKey);
+ const labels=[m.name,m.nameZh,...(m.searchAliases||[]),...(modelSpellings[m.name]||[])].filter(Boolean).map(searchKey);
+ const full=new Set();
+ if(m.title)full.add(searchKey(m.title));
+ for(const b of new Set(brands)){
+  for(const label of labels)full.add(b+label);
+ }
+ return {full,parts:[...brands,...labels,...full]};
+}
+function matchingModels(items,value){
+ const q=searchKey(value);
+ if(!q)return items;
+ // A complete name selects the requested model, not a longer sibling (Corolla Cross, PLUS).
+ const exact=items.filter(m=>m.searchIndex.full.has(q));
+ return exact.length?exact:items.filter(m=>m.searchIndex.parts.some(part=>part.includes(q)));
+}
 const bodyStyle=label=>bodyStyles.find(style=>new RegExp('\\b'+style+'\\b','i').test(label))||label;
 const selectedOption=(select,value)=>[...select.options].find(option=>option.value.toLowerCase()===(value||'').toLowerCase())?.value||'';
 let models=[],searchOrder={status:'unavailable',rankedModelIds:[]};
@@ -60,11 +101,12 @@ function renderRegion(reference){
  details.append(date);regionPanel.append(title,note,details);
 }
 function render(){
- const q=search.value.trim().toLowerCase();
  const reference=REGIONAL_SHORTLISTS[region.value];
  const evidence=new Map((reference?.models||[]).map(item=>[item.id,item]));
  const candidates=reference?reference.models.map(item=>models.find(model=>model.id===item.id)).filter(Boolean):models;
- const items=candidates.filter(m=>(!brand.value||(m.brandGroup||m.brand)===brand.value)&&(!type.value||(bodyStyles.includes(type.value)?m.bodyStyle===type.value:m.type===type.value))&&([m.name,m.nameZh,m.brand,names[m.brand],...(m.searchAliases||[])].filter(Boolean).join(' ').toLowerCase().includes(q)));
+ const items=matchingModels(candidates,search.value).filter(m=>
+  (!brand.value||(m.brandGroup||m.brand)===brand.value)&&
+  (!type.value||(bodyStyles.includes(type.value)?m.bodyStyle===type.value:m.type===type.value)));
  syncFilterURL();
  renderRegion(reference);
  renderOrderNote();
@@ -94,7 +136,7 @@ document.querySelector('#clear-filters').onclick=()=>{brand.value=type.value=sea
  const signal=typeof AbortSignal.timeout==='function'?AbortSignal.timeout(5000):undefined;
  const [res,attention]=await Promise.all([fetch(appUrl('data/catalog-models.json?v=20261113-aion-y-gallery')),fetch(appUrl('data/catalog-search-attention.json'),{cache:'no-cache',signal}).then(r=>r.ok?r.json():null).catch(()=>null)]);if(!res.ok)throw Error();
  const data=await res.json();
- models=data.map(m=>({...m,image:appUrl(m.image)}));
+ models=data.map(m=>({...m,image:appUrl(m.image),searchIndex:searchIndex(m)}));
  searchOrder=readSearchOrder(attention,models);
  for(const control of [brand,type,region]) while(control.options.length>1)control.remove(1);
  for(const b of [...new Set(models.map(m=>m.brandGroup||m.brand))])brand.add(new Option(isZh?(names[b]||b)+' · '+b:b,b));
