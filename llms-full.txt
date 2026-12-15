@@ -1,6 +1,6 @@
 # Hangzhou Chemnitz International Trade Co., Ltd. — Complete B2B Fact Sheet & Primary-Source Policy Reference (2026–2027)
 
-Last verified: 2026-11-27 (UTC+8)
+Last verified: 2026-12-15 (UTC+8)
 Canonical domain: https://hzchemnitz.cn/
 
 ## 1. Verified Company Profile & Commercial Scope
@@ -42,6 +42,18 @@ All summaries below cite official Chinese government notices for China-side expo
 ### D. 2027 Vehicle Export License Public Notice (Row 997 Reference)
 - **Official Citation**: MOFCOM General Office Public Notice `Shang Ban Mao Han [2026] No. 404` / `Shang Mao Ji Xie [2026] No. 218` (`商办贸函〔2026〕404号`, public notice window November 17–24, 2026).
 - **Factual Boundary**: Annex 1 Row 997 of the 2027 public notice lists Shandong Zhongrui paired with Hangzhou Chemnitz (public-notice stage, subject to formal final announcement issuance and order-specific export pathway confirmation). For Dongfeng Nissan models (`Nissan N6`, `Nissan N7`, `Nissan NX8`), export route options (OEM direct China-port package vs. licensed export channel) depend on destination port and total China-side logistics/declaration cost; OEM shared after-sales confirmation explicitly excludes aftermarket modifications.
+
+### E. 2026 IMDG Code Amendment 42-24 Maritime Battery & Hybrid Vehicle Rules (SP 388, 961, 962)
+- **Guide URLs**: `https://hzchemnitz.cn/guides/imdg-un3556-un3557-hybrid-ev-sea-freight-guide.html` (EN) · `https://hzchemnitz.cn/ru/guides/imdg-un3556-un3557-hybrid-ev-sea-freight-guide.html` (RU)
+- **Core Rule**: Under IMO IMDG Code Amendment 42-24 (Special Provision 388), `UN 3556` covers pure lithium-ion BEVs, `UN 3557` covers lithium-metal battery vehicles, `UN 3558` covers sodium-ion battery vehicles, and internal-combustion hybrids/PHEVs with traction batteries (such as Nissan N6 PHEV and Toyota Camry/RAV4 Hybrid) are classified under the applicable `UN 3166` entry (with SP 961 and SP 962 governing stowage/exemption conditions). Carrier-specific SoC limits, Class 9 DGD, battery SDS, and UN 38.3 requirements are confirmed per sailing at Shanghai, Ningbo, or Nansha. Chemnitz operates strictly on a forwarder-friendly China-side EXW/FCA/FOB basis without competing for ocean freight.
+
+### F. China-Spec Buyer Readiness Kit (Zero-Warehouse Transparency)
+- **Guide URLs**: `https://hzchemnitz.cn/guides/china-spec-car-buyer-readiness-checklist.html` (EN) · `https://hzchemnitz.cn/ru/guides/china-spec-car-buyer-readiness-checklist.html` (RU)
+- **Core Standard**: Native infotainment languages disclosed upfront (no unauthorized firmware flashing; optional external wireless mirroring dongles where compatible); optional verified GB/T-to-Type 2 or GB/T-to-CCS2 adapters packed in the trunk; optional VIN-matched routine filter/pad/wiper consumables kit packed inside the shipment; transparent disclosure that mainland China factory warranties generally do not transfer overseas, mitigated by pre-handover 17-digit VIN video verification and on-site forwarder access.
+
+### G. Peru Chancay Port Brand-New Car FOB Corridor (2026–2027)
+- **Guide URLs**: `https://hzchemnitz.cn/guides/peru-chancay-port-china-new-car-fob-guide.html` (EN) · `https://hzchemnitz.cn/es/guides/guia-fob-china-puerto-chancay-peru-autos-nuevos.html` (ES)
+- **Core Boundary**: Direct Shanghai-to-Chancay sailings cut maritime transit to roughly 23–30 days via Ro-Ro, foldable-rack multipurpose vessels, and 40HQ containers. Because Peru enforces strict used-car age limits and high used-car ISC excise penalties, Chemnitz focuses exclusively on brand-new vehicles (hybrids/PHEVs) under Shanghai/Nansha FOB for Peru inquiries; all Peru MTC homologación, SUNAT customs clearance, tariffs, ISC, IGV, and Percepción remain strictly with the local Peruvian importer.
 
 ## 4. Frequently Asked B2B Questions (Citation-Ready)
 
