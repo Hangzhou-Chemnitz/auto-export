@@ -32,11 +32,16 @@
 @media(max-width:350px){.contact-dock .direct-sales-list{grid-template-columns:1fr}}
 @media (orientation:landscape) and (max-height:600px), (orientation:landscape) and (pointer:coarse) {
   /* Share the footer row with the privacy control instead of covering page text. */
-  html:is([lang="en"],[lang="ru"]) .contact-dock {
+  html:is([lang="en"],[lang="ru"],[lang="zh-CN"],[lang="es"],[lang="fr"],[lang="ar"]) .contact-dock {
     position:relative;
     inset:auto;
     float:right;
     clear:both;
     margin:10px max(4%,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 12px;
+  }
+  html[lang="ar"][dir="rtl"] .contact-dock {
+    float:left;
+    margin-left:max(4%,env(safe-area-inset-left,0px));
+    margin-right:12px;
   }
 }

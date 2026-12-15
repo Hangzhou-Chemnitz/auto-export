@@ -2,14 +2,24 @@
 .privacy-choice{left:12px;right:auto}html[dir=rtl] .privacy-choice{left:auto;right:12px}
 @media (orientation:landscape) and (max-height:600px), (orientation:landscape) and (pointer:coarse) {
   /* The launcher follows the page content; reserve its own touch area on landscape screens. */
-  html:is([lang="en"],[lang="ru"]) .privacy-choice {
+  html:is([lang="en"],[lang="ru"],[lang="zh-CN"],[lang="es"],[lang="fr"],[lang="ar"]) .privacy-choice {
     position:static;
     display:block;
     min-height:44px;
     margin:16px 4% calc(18px + env(safe-area-inset-bottom,0px)) max(4%,env(safe-area-inset-left,0px));
   }
+  html[lang="ar"][dir="rtl"] .privacy-choice {
+    margin-right:max(4%,env(safe-area-inset-right,0px));
+  }
+  html[lang="ar"][dir="rtl"] .analytics-privacy h2 {
+    margin-inline:0 26px;
+  }
+  html[lang="ar"][dir="rtl"] .analytics-privacy-close {
+    inset-inline:auto 8px;
+  }
   @media (min-width:601px) {
-    html:is([lang="en"],[lang="ru"]) .analytics-privacy {
+    html:is([lang="en"],[lang="ru"],[lang="zh-CN"],[lang="es"],[lang="fr"],[lang="ar"]) .analytics-privacy {
+      inset-inline:16px auto;
       bottom:calc(84px + env(safe-area-inset-bottom,0px));
       max-height:min(70vh,calc(100dvh - 96px - env(safe-area-inset-bottom,0px)));
     }
