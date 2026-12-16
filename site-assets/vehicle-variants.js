@@ -1,6 +1,18 @@
 import {updateModelFaq} from './vehicle-faq.js';
 import {appUrl, vehicleUrl, pageUrl} from './site-paths.js?v=20261116-six';
 
+const HYBRID_TEXT = {
+ en:['Select a 2.0 Hybrid trim','Other trims','Full hybrid (HEV)'],
+ ru:['Выберите комплектацию 2.0 Hybrid','Другие комплектации','Полный гибрид (HEV)'],
+ es:['Elige una versión 2.0 Hybrid','Otras versiones','Híbrido no enchufable (HEV)'],
+ fr:['Choisissez une finition 2.0 Hybrid','Autres finitions','Hybride non rechargeable (HEV)'],
+ ar:['اختر فئة 2.0 Hybrid','فئات أخرى','هجين غير قابل للشحن الخارجي (HEV)'],
+ 'zh-CN':['请选择 2.0 双擎配置','其他配置','油电混合（双擎）']
+};
+function isHybrid20(v) {
+ return /^2\.0(?:H[A-Z]+|L Hybrid)\b/.test(v.label?.en) && /^Petrol[–-]electric hybrid$/i.test(v.specs?.fuel?.en);
+}
+
 const FIELDS = [
  ['fuel','燃料类型','Fuel type'],['power','最大功率','Maximum power'],
  ['torque','最大扭矩','Maximum torque'],['acceleration','0–100 km/h 加速','0–100 km/h'],
@@ -74,13 +86,34 @@ export async function mountVariants({id,name,zh}) {
  const years=[...new Set(data.variants.map(v=>v.year||local(data.edition)))];
  years.forEach(y=>groupSelect.add(new Option(String(y),String(y))));
  content.append(el('h3',tr('标准及可选装备','Standard & optional equipment')));
- content.append(el('p',tr('● 标配　○ 选配　— 未配备；以下为官方配置表中的部分装备。','● Standard　○ Optional　— Not equipped; selected features from the official sheet.'),'equipment-legend'));
+ const legend=el('p',tr('● 标配　○ 选配　— 未配备；以下为官方配置表中的部分装备。','● Standard　○ Optional　— Not equipped; selected features from the official sheet.'),'equipment-legend');
+ content.append(legend);
  const equipment=el('div','','equipment-grid');content.append(equipment);
+ const params=new URLSearchParams(location.search);
+ const requestedRange=params.get('powertrain')==='2.0-hybrid' && ['vehicle-config-camry','vehicle-config-corolla-cross'].includes(id);
+ const hybridEntry=requestedRange && !params.has('trim') && data.variants.some(isHybrid20);
+ const [prompt,other,fuel]=HYBRID_TEXT[document.documentElement.lang]||HYBRID_TEXT.en;
+ const range=tr('2.0 双擎','2.0 Hybrid');
+ function syncInquiry(model){
+  selected.textContent=model;
+  const quote=new URL(pageUrl(zh?'quote-zh.html':'quote.html'),location.href);quote.searchParams.set('model',model);
+  document.querySelectorAll('[data-model-quote],.nav-quote').forEach(a=>a.href=quote.href);
+  document.querySelectorAll('[data-inquiry-model]').forEach(control=>control.value=model);
+ }
+ function showRange(){
+  const fullName=name+' · '+range;
+  renderSpecs({fuel},prompt);
+  legend.hidden=true;
+  equipment.replaceChildren(el('p',prompt));
+  syncInquiry(fullName);
+  updateModelFaq({id,name,zh,data,fullName,prompt});
+  document.dispatchEvent(new CustomEvent('chemnitz:vehicle-view',{bubbles:true,detail:{id,model_name:name,page_language:document.documentElement.lang}}));
+ }
  function update(manual=false) {
   const variant=data.variants.find(v=>v.id===select.value);if(!variant)return;
   const label=local(variant.label),year=variant.year&&!label.includes(String(variant.year))?variant.year+' ':'';
-  selected.textContent=name+' · '+year+label;
   renderSpecs(variant.specs);
+  legend.hidden=false;
   equipment.replaceChildren();
   const states={standard:['●','标配','Standard'],optional:['○','选配','Optional'],absent:['—','未配备','Not equipped'],unknown:['?','待核对','Unverified']};
   [['exterior','外观装备','Exterior'],['comfort','内饰与舒适性','Interior & comfort'],['safety','安全与辅助','Safety & assistance']].forEach(([key,cn,en])=>{
@@ -89,17 +122,35 @@ export async function mountVariants({id,name,zh}) {
    if(!list.children.length)list.append(el('li',pending));column.append(list);equipment.append(column);
   });
   const fullName=name+' · '+year+label;
-  const quote=new URL(pageUrl(zh?'quote-zh.html':'quote.html'),location.href);quote.searchParams.set('model',fullName);
-  document.querySelectorAll('[data-model-quote],.nav-quote').forEach(a=>a.href=quote.href);
-  document.querySelectorAll('[data-inquiry-model]').forEach(control=>control.value=fullName);
+  // Translate the label independently: a model year can prevent a whole-string match.
+  const displayLabel=hybridEntry && window.ChemnitzI18n ? window.ChemnitzI18n.t(label) : label;
+  syncInquiry(name+' · '+year+displayLabel);
   updateModelFaq({id,name,zh,data,variant,fullName});
-  const url=new URL(location.href);url.searchParams.set('trim',variant.id);history.replaceState(null,'',url);
+  const url=new URL(location.href);
+  if(manual && requestedRange)url.searchParams.delete('powertrain');
+  url.searchParams.set('trim',variant.id);history.replaceState(null,'',url);
   const language=document.getElementById('language-link');if(language)language.href=vehicleUrl(id,!zh,variant.id);
   document.querySelector('#model-name').textContent=name;
   document.dispatchEvent(new CustomEvent(manual?'chemnitz:variant-select':'chemnitz:vehicle-view',{bubbles:true,detail:{id,model_name:name,vehicle_spec_id:variant.id,trim_name:label,page_language:zh?'zh':document.documentElement.lang}}));
  }
- function populate(wanted,manual=false){select.replaceChildren();data.variants.filter(v=>String(v.year||local(data.edition))===groupSelect.value).forEach(v=>select.add(new Option(local(v.label),v.id)));if([...select.options].some(o=>o.value===wanted))select.value=wanted;update(manual)}
- const wanted=new URLSearchParams(location.search).get('trim')||data.defaultVariant;
- const initial=data.variants.find(v=>v.id===wanted)||data.variants[0];groupSelect.value=String(initial.year||local(data.edition));
+ function populate(wanted,manual=false){
+  select.replaceChildren();
+  const variants=data.variants.filter(v=>String(v.year||local(data.edition))===groupSelect.value);
+  if(hybridEntry && variants.some(isHybrid20)){
+   const placeholder=new Option(prompt,'',true,true);placeholder.disabled=true;select.append(placeholder);
+   for(const [label,match] of [[range,true],[other,false]]){
+    const group=el('optgroup');group.label=label;
+    for(const v of variants)if(isHybrid20(v)===match)group.append(new Option(local(v.label),v.id));
+    if(group.childElementCount)select.append(group);
+   }
+   showRange();
+   return;
+  }
+  variants.forEach(v=>select.add(new Option(local(v.label),v.id)));
+  if([...select.options].some(o=>o.value===wanted))select.value=wanted;
+  update(manual);
+ }
+ const wanted=params.get('trim')||data.defaultVariant;
+ const initial=hybridEntry?data.variants.find(isHybrid20):data.variants.find(v=>v.id===wanted)||data.variants[0];groupSelect.value=String(initial.year||local(data.edition));
  groupSelect.addEventListener('change',()=>populate(undefined,true));select.addEventListener('change',()=>update(true));populate(initial.id);
 }

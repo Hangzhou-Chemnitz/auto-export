@@ -169,10 +169,10 @@ export function createModelFaq({id, name, zh}) {
 export function updateModelFaq(args) {
  const panel = document.querySelector('.faq-panel');
  if (!panel) return;
- const {zh, variant, fullName} = args;
- panel.dataset.faqStatus = variant ? 'ready' : 'unavailable';
+ const {zh, variant, fullName, prompt} = args;
+ panel.dataset.faqStatus = variant ? 'ready' : prompt ? 'select-trim' : 'unavailable';
  panel.dataset.trim = variant?.id || '';
- panel.querySelector('.faq-context').textContent = variant ? (zh ? '当前配置：' : 'Selected trim: ') + fullName : (zh ? '车型资料暂不可用；以下仅显示通用采购核对事项，请勿据此确认车辆配置。' : 'Model data is unavailable. Only general purchasing checks are shown below; they do not confirm a vehicle specification.');
+ panel.querySelector('.faq-context').textContent = prompt || (variant ? (zh ? '当前配置：' : 'Selected trim: ') + fullName : (zh ? '车型资料暂不可用；以下仅显示通用采购核对事项，请勿据此确认车辆配置。' : 'Model data is unavailable. Only general purchasing checks are shown below; they do not confirm a vehicle specification.'));
  const list = panel.querySelector('.faq-list');
  const questions = buildModelFaq(args);
  const keys = new Set(questions.map(q => q.key));
