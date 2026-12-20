@@ -8,6 +8,8 @@ Current redesigned website with equivalent public pages in English, Chinese, Spa
 
 - [China Vehicle Export Policy & VIN Verification Guides Hub](https://hzchemnitz.cn/guides/)
 - [China NEV Export VAT Rebate Drops 13% to 9% on April 1, 2027 (MOF & STA Announcement 2026 No. 29)](https://hzchemnitz.cn/guides/china-nev-tax-rebate-2027-notice-29.html)
+- [Q1 2027 China NEV export order timeline and customs checklist (EN)](https://hzchemnitz.cn/guides/q1-2027-china-nev-export-order-timeline-checklist.html)
+- [График заказа электромобилей и гибридов из Китая на I квартал 2027 года (RU)](https://hzchemnitz.cn/ru/guides/grafik-zakaza-elektromobiley-iz-kitaya-q1-2027-nds.html)
 - [China 180-Day Used-Car Rule & Pre-Payment 17-Digit VIN Forwarder Verification](https://hzchemnitz.cn/guides/china-180-day-used-car-and-vin-verification-guide.html)
 - [2026 IMDG UN 3556, UN 3557 & UN 3166 Sea Freight Guide for China EV & Hybrid Exports (EN)](https://hzchemnitz.cn/guides/imdg-un3556-un3557-hybrid-ev-sea-freight-guide.html)
 - [Морской экспорт EV и гибридов из Китая 2026: IMDG UN 3556, UN 3557 и UN 3166 (RU)](https://hzchemnitz.cn/ru/guides/imdg-un3556-un3557-hybrid-ev-sea-freight-guide.html)
