@@ -46,6 +46,31 @@
     .cta-panel .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
     .cta-panel .btn-row a{padding:13px 18px;font-size:13px;font-weight:700;border:1px solid #152a35}
     .cta-panel .btn-row a.red-btn{background:#b9362d;border-color:#b9362d;color:#fff}
+    .inspection{margin:0 0 36px;scroll-margin-top:100px;overflow-wrap:anywhere;text-align:start}
+    .inspection h2{margin:0 0 12px;font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:normal;color:#152a35}
+    .inspection p{margin:0 0 16px;color:#263640;font-size:16px;line-height:1.7}
+    .inspection details{border-top:1px solid #d6d9d3}
+    .inspection summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:700;line-height:1.45;color:#152a35}
+    .inspection summary::marker{color:#b9362d}
+    .inspection summary:hover,.inspection summary:focus-visible{text-decoration:underline;text-underline-offset:4px}
+    .inspection aside{margin-top:8px;padding:16px 20px;background:#fff;border-inline-start:4px solid #b9362d}
+    .inspection aside summary{padding:0 0 12px}
+    .inspection aside details{border:0}
+    .inspection blockquote{margin:2px 0 10px;line-height:1.65}
+    .inspection aside p{font-size:14px}
+    .inspection-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+    .inspection-links a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+    .inspection-links a:last-child{color:#fff;background:#152a35;padding:10px 16px;text-decoration:none;border-radius:4px}
+    .inspection-links a:last-child:hover{background:#b9362d}
+    .article-body{overflow-wrap:anywhere}
+    .stat-box h2{margin-top:0;font-size:22px}
+    .stat-box p{margin-bottom:0}
+    @media(max-width:680px){
+      .article-body .data-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+      .article-body .data-table,.article-body .data-table tbody,.article-body .data-table tr,.article-body .data-table td{display:block}
+      .article-body .data-table tr{border-block-start:3px solid #152a35}
+      .article-body .data-table td::before{content:attr(data-label);display:block;margin-bottom:4px;font-weight:700;color:#a9322a}
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -56,7 +81,7 @@
         "inLanguage": "es",
         "headline": "Guía B2B de Exportación de Autos desde China (2026–2027): Reembolso de IVA 13% → 9%, Regla de 180 Días y Verificación VIN",
         "datePublished": "2026-11-27",
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-12-22",
         "author": {"@type": "Organization", "name": "Hangzhou Chemnitz International Trade Co., Ltd.", "url": "https://hzchemnitz.cn/"},
         "publisher": {"@type": "Organization", "name": "Hangzhou Chemnitz International Trade Co., Ltd.", "url": "https://hzchemnitz.cn/"},
         "mainEntityOfPage": "https://hzchemnitz.cn/es/guides/guia-exportacion-autos-china-2027-iva-180-dias-vin.html"
@@ -67,18 +92,58 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "¿Qué cambia el 1 de abril de 2027 en la exportación de vehículos eléctricos e híbridos enchufables desde China?",
+            "name": "¿Puede mi agente de carga inspeccionar el coche en China antes de pagar el anticipo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Según el Anuncio N.º 29 de 2026 del Ministerio de Finanzas y la Administración Estatal de Impuestos de China (publicado el 12 de octubre de 2026), la tasa de devolución del IVA de exportación para 67 partidas arancelarias de vehículos de nueva energía (incluidos autos eléctricos BEV e híbridos enchufables PHEV del capítulo 8703 aplicables) baja del 13% al 9% a partir del 1 de abril de 2027, determinada estrictamente por la Fecha de Exportación impresa en la Declaración Aduanera de Exportación de China."
+              "text": "Sí. Una vez que Hangzhou Chemnitz confirme que el vehículo concreto está en el almacén y disponible para la venta, su agente puede inspeccionarlo antes del anticipo. La inspección no reserva el vehículo."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Puede mi agente de carga inspeccionar el vehículo físico en China antes del pago?",
+            "name": "¿Qué debe comprobar mi agente?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Para unidades físicamente disponibles en almacén y sin reserva previa, su agente de carga designado en China puede inspeccionar el vehículo y verificar el VIN de 17 dígitos en cualquier etapa, incluso antes de transferir el depósito (la reserva se activa al recibir el depósito). Para pedidos bajo producción o búsqueda, la inspección física y verificación del VIN se realizan antes del pago del saldo y retiro en puerto."
+              "text": "Compare el VIN de 17 caracteres del vehículo con sus documentos. Verifique la versión acordada, el color exterior y el interior con fotos de esa misma unidad. Comparta el VIN completo y los documentos en privado solo para su verificación. Compruebe también la placa del fabricante y el kilometraje."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Podemos firmar el contrato de un pedido sin tener todavía el VIN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Acordamos la versión y las condiciones y firmamos un contrato que indica que el vehículo es bajo pedido. Cuando se asigna la unidad, incorporamos su VIN real al contrato. Nunca usamos el VIN de otro vehículo. Su agente puede inspeccionar la unidad cuando llegue al almacén acordado en China, antes de pagar el saldo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuándo queda reservado?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La reserva se hace efectiva al recibir el anticipo. Entregamos el vehículo a su agente tras recibir el pago acordado."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde se entrega el vehículo y quién se encarga de la importación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para cada pedido acordamos el lugar de entrega en China y las condiciones de entrega. Usamos FOB solo para transporte marítimo. El comprador o el importador local gestiona el transporte internacional, el despacho de importación y la homologación, y paga los aranceles e impuestos en destino."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo compartir las fotos del proveedor con mis clientes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pida permiso y acuerde los canales y el plazo de uso. Indique si las fotos son ilustrativas: no demuestran disponibilidad. Antes de publicar, vuelva a confirmar la versión y la disponibilidad de la unidad. Oculte las matrículas, el VIN completo y los datos personales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué cambia el 1 de abril de 2027 en la exportación de vehículos eléctricos e híbridos enchufables desde China?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cambio fiscal clave en China (1 de abril de 2027): Conforme al Anuncio N.º 29 de 2026 del Ministerio de Finanzas y la Administración Estatal de Impuestos de China (12/10/2026), a partir del 1 de abril de 2027 la devolución del IVA de exportación sobre 67 partidas arancelarias de vehículos de nueva energía (EV y PHEV) se reduce del 13% al 9%. El corte legal depende estrictamente de la Fecha de Exportación (出口日期) registrada en la declaración aduanera china, no de la fecha de firma del contrato."
             }
           }
         ]
@@ -122,8 +187,47 @@
     </section>
 
     <article class="article-body">
+      <section class="inspection" id="vin" aria-labelledby="vin-title">
+        <div id="faq">
+          <h2 id="vin-title">¿Puede mi agente de carga inspeccionar el coche en China antes de pagar el anticipo?</h2>
+          <p>Sí. Una vez que Hangzhou Chemnitz confirme que el vehículo concreto está en el almacén y disponible para la venta, su agente puede inspeccionarlo antes del anticipo. La inspección no reserva el vehículo.</p>
+          <details open>
+            <summary>¿Qué debe comprobar mi agente?</summary>
+            <p>Compare el VIN de 17 caracteres del vehículo con sus documentos. Verifique la versión acordada, el color exterior y el interior con fotos de esa misma unidad. Comparta el VIN completo y los documentos en privado solo para su verificación. Compruebe también la placa del fabricante y el kilometraje.</p>
+          </details>
+          <details>
+            <summary>¿Podemos firmar el contrato de un pedido sin tener todavía el VIN?</summary>
+            <p>Sí. Acordamos la versión y las condiciones y firmamos un contrato que indica que el vehículo es bajo pedido. Cuando se asigna la unidad, incorporamos su VIN real al contrato. Nunca usamos el VIN de otro vehículo. Su agente puede inspeccionar la unidad cuando llegue al almacén acordado en China, antes de pagar el saldo.</p>
+          </details>
+          <details>
+            <summary>¿Cuándo queda reservado?</summary>
+            <p>La reserva se hace efectiva al recibir el anticipo. Entregamos el vehículo a su agente tras recibir el pago acordado.</p>
+          </details>
+          <details>
+            <summary>¿Dónde se entrega el vehículo y quién se encarga de la importación?</summary>
+            <p>Para cada pedido acordamos el lugar de entrega en China y las condiciones de entrega. Usamos FOB solo para transporte marítimo. El comprador o el importador local gestiona el transporte internacional, el despacho de importación y la homologación, y paga los aranceles e impuestos en destino.</p>
+          </details>
+          <details>
+            <summary>¿Puedo compartir las fotos del proveedor con mis clientes?</summary>
+            <p>Pida permiso y acuerde los canales y el plazo de uso. Indique si las fotos son ilustrativas: no demuestran disponibilidad. Antes de publicar, vuelva a confirmar la versión y la disponibilidad de la unidad. Oculte las matrículas, el VIN completo y los datos personales.</p>
+          </details>
+        </div>
+        <aside>
+          <details>
+            <summary>Ejemplo de consulta</summary>
+            <blockquote>Buscamos tres Toyota Camry Hybrid del mercado chino con destino a Bakú. ¿Qué versiones hay en stock o bajo pedido y dónde se entregan en China? ¿Puede nuestro agente inspeccionarlas antes del anticipo? ¿Qué fotos podemos mostrar a los clientes?</blockquote>
+            <p>Es una consulta de ejemplo, no una oferta de vehículos disponibles. El comprador o su agente se ocupa del transporte internacional y de los trámites de importación.</p>
+          </details>
+          <div class="inspection-links">
+            <a href="/es/vehicle-config-camry.html?powertrain=2.0-hybrid">Comparar versiones del Camry 2.0 Hybrid</a>
+            <a href="/es/quote.html">Solicitar cotización</a>
+          </div>
+        </aside>
+      </section>
+
       <div class="stat-box" id="nev-tax" style="scroll-margin-top:100px">
-        <strong>Cambio fiscal clave en China (1 de abril de 2027):</strong> Conforme al <strong>Anuncio N.º 29 de 2026</strong> del Ministerio de Finanzas y la Administración Estatal de Impuestos de China (12/10/2026), a partir del <strong>1 de abril de 2027</strong> la devolución del IVA de exportación sobre <strong>67 partidas arancelarias de vehículos de nueva energía (EV y PHEV)</strong> se reduce del <strong>13% al 9%</strong>. El corte legal depende estrictamente de la <strong>Fecha de Exportación (出口日期)</strong> registrada en la declaración aduanera china, no de la fecha de firma del contrato.
+        <h2>¿Qué cambia el 1 de abril de 2027 en la exportación de vehículos eléctricos e híbridos enchufables desde China?</h2>
+        <p><strong>Cambio fiscal clave en China (1 de abril de 2027):</strong> Conforme al <strong>Anuncio N.º 29 de 2026</strong> del Ministerio de Finanzas y la Administración Estatal de Impuestos de China (12/10/2026), a partir del <strong>1 de abril de 2027</strong> la devolución del IVA de exportación sobre <strong>67 partidas arancelarias de vehículos de nueva energía (EV y PHEV)</strong> se reduce del <strong>13% al 9%</strong>. El corte legal depende estrictamente de la <strong>Fecha de Exportación (出口日期)</strong> registrada en la declaración aduanera china, no de la fecha de firma del contrato.</p>
       </div>
 
       <h2 id="180-day" style="scroll-margin-top:100px">1. Dos Vías Legales de Licencia de Exportación en China</h2>
@@ -139,22 +243,20 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Vía A: Vehículos Nuevos / Canal Autorizado por Fabricante</strong></td>
-            <td>Unidades nuevas de fábrica o exportadas mediante empresas autorizadas</td>
-            <td>Tramitadas con licencia de vehículo nuevo o canal respaldado por fabricante (por ejemplo, la fila 997 del Anexo 1 de la consulta pública 2027 del MOFCOM vincula a Shandong Zhongrui con Hangzhou Chemnitz, sujeto al anuncio definitivo y confirmación por pedido; la confirmación posventa del fabricante excluye modificaciones posteriores).</td>
+            <td data-label="Vía de Exportación en China"><strong>Vía A: Vehículos Nuevos / Canal Autorizado por Fabricante</strong></td>
+            <td data-label="Vehículos Aplicables">Unidades nuevas de fábrica o exportadas mediante empresas autorizadas</td>
+            <td data-label="Requisito Documental Clave">Tramitadas con licencia de vehículo nuevo o canal respaldado por fabricante (por ejemplo, la fila 997 del Anexo 1 de la consulta pública 2027 del MOFCOM vincula a Shandong Zhongrui con Hangzhou Chemnitz, sujeto al anuncio definitivo y confirmación por pedido; la confirmación posventa del fabricante excluye modificaciones posteriores).</td>
           </tr>
           <tr>
-            <td><strong>Vía B: Vehículos Usados Registrados con &gt;180 Días</strong></td>
-            <td>Autos matriculados en China con <strong>más de 180 días calendario</strong> desde su primera inscripción</td>
-            <td>Bajo la Circular N.º 648, los autos con &le;180 días exigen carta posventa sellada por el fabricante, mientras que los usados genuinos con <strong>&gt;180 días</strong> tramitan licencia de usado verificando el certificado de registro original chino frente al VIN de 17 dígitos.</td>
+            <td data-label="Vía de Exportación en China"><strong>Vía B: Vehículos Usados Registrados con &gt;180 Días</strong></td>
+            <td data-label="Vehículos Aplicables">Autos matriculados en China con <strong>más de 180 días calendario</strong> desde su primera inscripción</td>
+            <td data-label="Requisito Documental Clave">Bajo la Circular N.º 648, los autos con &le;180 días exigen carta posventa sellada por el fabricante, mientras que los usados genuinos con <strong>&gt;180 días</strong> tramitan licencia de usado verificando el certificado de registro original chino frente al VIN de 17 dígitos.</td>
           </tr>
         </tbody>
       </table>
 
-      <h2 id="vin" style="scroll-margin-top:100px">2. Protocolo de Inspección Física del VIN Antes de Pagar</h2>
+      <h2>2. Requisitos del país de destino</h2>
       <ul>
-        <li><strong>Inspección en cualquier etapa (incluso antes del depósito para unidades en stock):</strong> Cuando una unidad específica está físicamente disponible y libre en almacén, compartimos su VIN real de 17 dígitos y su agente de carga en China puede revisar el auto, placa de fabricación y kilometraje <strong>incluso antes de enviar el depósito</strong> (la inspección no bloquea inventario; la reserva inicia al acreditarse el depósito).</li>
-        <li><strong>Para unidades bajo pedido:</strong> Antes del pago del saldo y la entrega al transportista en Nansha, Ningbo, Shanghái, Tianjin o Qingdao (FOB/FCA/EXW), su agente verifica en patio el vehículo físico y su VIN de 17 dígitos.</li>
         <li><strong>Responsabilidad en destino:</strong> Los aranceles de importación, impuestos locales, límites de antigüedad/kilometraje y la homologación local (Perú, Chile, Colombia, Panamá, República Dominicana u otros mercados) son verificados por el importador local y su agente de aduanas antes del embarque.</li>
       </ul>
 

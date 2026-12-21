@@ -41,9 +41,81 @@
     .stat-box h2,.cta-panel h2{margin-top:0}
     .guide-index,.guide-actions{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0}
     .guide-actions a,.guide-index a,.article-body p a{text-decoration:underline;text-underline-offset:3px}
+    .inspection{margin:0 0 36px;scroll-margin-top:100px;overflow-wrap:anywhere;text-align:start}
+    .inspection h2{margin:0 0 12px;font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:normal;color:#152a35}
+    .inspection p{margin:0 0 16px;color:#263640;font-size:16px;line-height:1.7}
+    .inspection details{border-top:1px solid #d6d9d3}
+    .inspection summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:700;line-height:1.45;color:#152a35}
+    .inspection summary::marker{color:#b9362d}
+    .inspection summary:hover,.inspection summary:focus-visible{text-decoration:underline;text-underline-offset:4px}
+    .inspection aside{margin-top:8px;padding:16px 20px;background:#fff;border-inline-start:4px solid #b9362d}
+    .inspection aside summary{padding:0 0 12px}
+    .inspection aside details{border:0}
+    .inspection blockquote{margin:2px 0 10px;line-height:1.65}
+    .inspection aside p{font-size:14px}
+    .inspection-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+    .inspection-links a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+    .inspection-links a:last-child{color:#fff;background:#152a35;padding:10px 16px;text-decoration:none;border-radius:4px}
+    .inspection-links a:last-child:hover{background:#b9362d}
   </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"中国汽车出口指南（2026–2027）：退税、180 天规则及 VIN 验车","inLanguage":"zh-CN","mainEntityOfPage":"https://hzchemnitz.cn/zh/guides/china-vehicle-export-and-vin-verification.html","author":{"@type":"Organization","name":"Hangzhou Chemnitz International Trade Co., Ltd.","url":"https://hzchemnitz.cn/"},"dateModified":"2026-12-22"}</script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"中国汽车出口指南（2026–2027）：退税、180 天规则及 VIN 验车","inLanguage":"zh-CN","mainEntityOfPage":"https://hzchemnitz.cn/zh/guides/china-vehicle-export-and-vin-verification.html","author":{"@type":"Organization","name":"Hangzhou Chemnitz International Trade Co., Ltd.","url":"https://hzchemnitz.cn/"}}
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://hzchemnitz.cn/zh/guides/china-vehicle-export-and-vin-verification.html#faq",
+    "inLanguage": "zh-CN",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "付定金前，我的货代能去中国仓库验车吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。向开姆尼茨采购时，只要已确认这台车在库可售，你指定的货代就能在付定金前到仓验车。看过车不等于留车。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "到仓先核对什么？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "请货代核对实车上的 17 位 VIN、对应的车辆资料和约定配置，确认颜色及内饰与同一台车的照片相符。完整 VIN 和单证只在核验双方之间私下比对。同时检查车辆铭牌和里程表读数。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "预订车还没分配 VIN，能先签合同吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。双方先确认配置和订购条件，签合同时写明是预订。分配实车后，再把这台车的真实 VIN 补入合同，绝不借用其他车辆的 VIN。实车到达约定的中国仓库后，买方指定的货代可在付尾款前验车。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "验完车，什么时候才算留车？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "定金到账才留车，收到约定车款后再交给指定货代。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "车辆在中国哪里交接？境外段由谁负责？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "每笔订单单独约定中国境内的交接地点和贸易条款，FOB 仅用于海运。国际运输、目的国进口清关、认证及当地关税和税费由买方或当地进口商负责。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "可以把供应商的照片转给客户吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "先取得使用许可，明确渠道和期限。示例图要标注“仅供参考”，不能据此承诺有货。发布前再核对同车配置和可售状态，遮挡车牌、完整 VIN 及个人信息。"
+        }
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -81,10 +153,49 @@
     </section>
     <article class="article-body">
       <nav class="guide-index" aria-label="指南目录">
+        <a href="#vin">付款前核验 VIN</a>
         <a href="#nev-tax">新能源汽车出口退税</a>
         <a href="#180-day">出口许可与 180 天规则</a>
-        <a href="#vin">付款前核验 VIN</a>
       </nav>
+      <section class="inspection" id="vin" aria-labelledby="vin-title">
+        <div id="faq">
+          <h2 id="vin-title">付定金前，我的货代能去中国仓库验车吗？</h2>
+          <p>可以。向开姆尼茨采购时，只要已确认这台车在库可售，你指定的货代就能在付定金前到仓验车。看过车不等于留车。</p>
+          <details open>
+            <summary>到仓先核对什么？</summary>
+            <p>请货代核对实车上的 17 位 VIN、对应的车辆资料和约定配置，确认颜色及内饰与同一台车的照片相符。完整 VIN 和单证只在核验双方之间私下比对。同时检查车辆铭牌和里程表读数。</p>
+          </details>
+          <details>
+            <summary>预订车还没分配 VIN，能先签合同吗？</summary>
+            <p>可以。双方先确认配置和订购条件，签合同时写明是预订。分配实车后，再把这台车的真实 VIN 补入合同，绝不借用其他车辆的 VIN。实车到达约定的中国仓库后，买方指定的货代可在付尾款前验车。</p>
+          </details>
+          <details>
+            <summary>验完车，什么时候才算留车？</summary>
+            <p>定金到账才留车，收到约定车款后再交给指定货代。</p>
+          </details>
+          <details>
+            <summary>车辆在中国哪里交接？境外段由谁负责？</summary>
+            <p>每笔订单单独约定中国境内的交接地点和贸易条款，FOB 仅用于海运。国际运输、目的国进口清关、认证及当地关税和税费由买方或当地进口商负责。</p>
+          </details>
+          <details>
+            <summary>可以把供应商的照片转给客户吗？</summary>
+            <p>先取得使用许可，明确渠道和期限。示例图要标注“仅供参考”，不能据此承诺有货。发布前再核对同车配置和可售状态，遮挡车牌、完整 VIN 及个人信息。</p>
+          </details>
+        </div>
+        <aside>
+          <details>
+            <summary>车商询价示例</summary>
+            <blockquote>我想采购 3 台中国版丰田凯美瑞双擎，目的地是巴库。请列明具体配置、是否为现车和中国境内交接点。我的货代能否在付定金前验车？哪些图片可以发给客户？</blockquote>
+            <p>这是询价示例，不是现车报价。国际运输和进口手续由买方或其代理负责。</p>
+          </details>
+          <div class="inspection-links">
+            <a href="/zh/vehicle-config-camry.html?powertrain=2.0-hybrid">对比凯美瑞 2.0 双擎配置</a>
+            <a href="mailto:jacky@hzchemnitz-export.com">jacky@hzchemnitz-export.com</a>
+            <a href="/quote-zh.html">提交询价</a>
+          </div>
+        </aside>
+      </section>
+
       <section id="nev-tax" class="stat-box" aria-labelledby="nev-tax-title">
         <h2 id="nev-tax-title">新能源汽车出口退税：2027 年 4 月 1 日调整</h2>
         <p>财政部、税务总局于 2026 年 10 月 12 日发布的 2026 年第 29 号公告所涉 67 个新能源汽车税目（包括适用的纯电动及插电式混合动力乘用车），自 2027 年 4 月 1 日起，出口增值税退税率由 13% 调整为 9%。适用日期以中国海关出口报关单的“出口日期”为准，不以合同签署日期为准。</p>
@@ -99,14 +210,8 @@
         <p>按二手车申报出口的车辆，自首次登记起不满或等于 180 天的，须提交由生产企业盖章的售后维修服务确认书。首次登记已超过 180 天的真实二手车，按常规二手车出口许可流程办理，使用中国原始登记资料与 17 位车辆识别代号核对。</p>
         <p><a href="https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=104081">商贸函〔2025〕648 号</a> · <a href="https://www.mofcom.gov.cn/zcfb/zc/art/2025/art_c5f01aa2e1b24970a82098a26a3a55a8.html">2025 年第 54 号公告</a> · <a href="/guides/china-180-day-used-car-and-vin-verification-guide.html" hreflang="en">出口路径和 VIN 核验清单（英文）</a></p>
       </section>
-      <section id="vin" aria-labelledby="vin-title">
-        <h2 id="vin-title">付款前如何核验车辆和 VIN</h2>
-        <ul>
-          <li><strong>可售现车：</strong>若车辆在库且可售，买家可在支付定金前委托境内货代到仓库核对实车、车辆铭牌、里程和 17 位车架号。验车不锁定库存，定金到账后才开始保留车辆。</li>
-          <li><strong>按单采购车辆：</strong>在尾款支付和向承运商交车之前，买家货代可到约定的中国交接地点检查实车、车况和 VIN。</li>
-          <li><strong>目的地要求：</strong>进口关税、当地税费、车龄或里程限制及车辆准入等要求，由进口商和当地报关代理在装运前确认。</li>
-        </ul>
-      </section>
+      <p>目的地要求：进口关税、当地税费、车龄或里程限制及车辆准入等要求，由进口商和当地报关代理在装运前确认。</p>
+
       <section class="cta-panel" aria-labelledby="shipment-title">
         <h2 id="shipment-title">规划装运或获取报价</h2>
         <p>请提供目标车型、配置、数量和中国交接地点。EXW、FCA 或 FOB 报价按订单、配置和交接地点确认。</p>

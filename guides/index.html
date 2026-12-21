@@ -50,6 +50,22 @@
     .cta-links a{padding:14px 20px;font-size:13px;font-weight:700;border:1px solid #152a35}
     .cta-links a.primary{background:#b9362d;border-color:#b9362d;color:#fff}
     @media(max-width:900px){.guide-cards{grid-template-columns:1fr}}
+    .inspection{margin:0 0 36px;scroll-margin-top:100px;overflow-wrap:anywhere;text-align:start}
+    .inspection h2{margin:0 0 12px;font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:normal;color:#152a35}
+    .inspection p{margin:0 0 16px;color:#263640;font-size:16px;line-height:1.7}
+    .inspection details{border-top:1px solid #d6d9d3}
+    .inspection summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:700;line-height:1.45;color:#152a35}
+    .inspection summary::marker{color:#b9362d}
+    .inspection summary:hover,.inspection summary:focus-visible{text-decoration:underline;text-underline-offset:4px}
+    .inspection aside{margin-top:8px;padding:16px 20px;background:#fff;border-inline-start:4px solid #b9362d}
+    .inspection aside summary{padding:0 0 12px}
+    .inspection aside details{border:0}
+    .inspection blockquote{margin:2px 0 10px;line-height:1.65}
+    .inspection aside p{font-size:14px}
+    .inspection-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+    .inspection-links a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+    .inspection-links a:last-child{color:#fff;background:#152a35;padding:10px 16px;text-decoration:none;border-radius:4px}
+    .inspection-links a:last-child:hover{background:#b9362d}
   </style>
   <script type="application/ld+json">
   {
@@ -78,7 +94,7 @@
         "name": "China Vehicle Export Policy & VIN Verification Guides (2026–2027)",
         "isPartOf": {"@id": "https://hzchemnitz.cn/#website"},
         "about": {"@id": "https://hzchemnitz.cn/#organization"},
-        "dateModified": "2026-12-15"
+        "dateModified": "2026-12-22"
       },
       {
         "@type": "FAQPage",
@@ -86,34 +102,74 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Can my forwarder inspect a car in China before I pay a deposit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once Hangzhou Chemnitz confirms that a specific car is in the warehouse and available for sale, your chosen freight forwarder can inspect it before you pay a deposit. An inspection does not reserve the car."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should my forwarder check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Match the 17-character VIN on the car to its records. Check the agreed trim, exterior colour and interior against photos of that same vehicle. Exchange full VINs and documents privately for verification. Check the doorjamb plate and odometer as well."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we sign a pre-order contract before a VIN is assigned?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We agree the trim and order terms and sign a contract that identifies the purchase as a pre-order. Once a specific car is allocated, we add its actual VIN to the contract. We never use another car’s VIN. Your forwarder can inspect the car once it reaches the agreed warehouse in China, before you pay the balance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the car reserved?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We reserve the car once the deposit reaches us and release it to your forwarder after we receive the agreed vehicle payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does handover take place, and who handles the import?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We agree on a handover point in China and the trade term for each order. We use FOB only for sea shipments. The buyer or local importer arranges international freight, import clearance and certification, and pays destination duties and taxes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share the supplier’s photos with buyers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Get permission first, including the channels and duration of use. Mark sample photos as illustrative, not proof of stock. Before posting, reconfirm the trim and availability of that exact car. Mask licence plates, full VINs and personal details."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What changes on April 1, 2027 for China New Energy Vehicle (NEV) exports?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Under China's Ministry of Finance and State Taxation Administration Announcement 2026 No. 29 (issued October 12, 2026), the VAT export tax rebate rate for 67 eligible NEV tariff lines (including specified 8703 battery-electric and plug-in hybrid passenger cars) drops from 13% to 9% effective April 1, 2027, governed strictly by the Export Date printed on the China Customs Export Declaration."
+              "text": "Under Ministry of Finance & State Taxation Administration Announcement 2026 No. 29 (issued October 12, 2026), the VAT export tax rebate rate for 67 eligible NEV tariff lines (including specified 8703 battery-electric and plug-in hybrid passenger vehicles) decreases from 13% to 9% starting April 1, 2027. Eligibility for the 13% rate depends strictly on the Export Date printed on the China Customs Export Declaration."
             }
           },
           {
             "@type": "Question",
-            "name": "How does China's 180-day used-car export rule work in 2026–2027?",
+            "name": "How does China's 180-day used-car export rule work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Under Notice Shang Mao Han [2025] No. 648 (effective January 1, 2026), exporting a Chinese-registered vehicle as a used car within 180 days (inclusive) of initial registration requires a manufacturer-stamped After-Sales Maintenance Service Confirmation Letter. Registered used vehicles exceeding 180 days since first registration apply through the standard used-vehicle export license verification process with original Chinese registration records matched to the 17-digit VIN."
+              "text": "Under Notice Shang Mao Han [2025] No. 648 (effective January 1, 2026), exporting a Chinese-registered vehicle within 180 days (inclusive) of its initial registration date requires an OEM-stamped After-Sales Maintenance Service Confirmation Letter. Genuine used vehicles registered for more than 180 days follow the standard used-car export licence review using original Chinese registration certificates matched to the 17-digit VIN."
             }
           },
           {
             "@type": "Question",
-            "name": "Can a buyer's freight forwarder inspect the physical car in China before payment?",
+            "name": "Which trade terms, handover ports, and trial order sizes are supported?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. For verified physically available in-stock vehicles at Hangzhou Chemnitz, the buyer's appointed freight forwarder in China can inspect the physical vehicle and verify its 17-digit VIN at the warehouse at any stage, including before deposit payment. Vehicle reservation takes effect upon deposit receipt; for order-sourced vehicles, on-site forwarder inspection and 17-digit VIN matching are supported before balance settlement and pickup."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the minimum order quantity and which handover ports does Hangzhou Chemnitz support?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Commercial dealers and importers can start from a 1-unit trial order under EXW, FCA, or FOB terms at the agreed Chinese border port or seaport, including Khorgos, Kashgar, Nansha, Ningbo, Shanghai, Tianjin, and Qingdao. Destination-country import clearance, duties, and homologation are confirmed by the buyer's local customs broker."
+              "text": "Dealers can start with a one-unit trial order. We confirm EXW or FCA at the agreed location in China, or FOB at a named seaport. Land crossings include Khorgos and Kashgar. Sea options include Nansha, Ningbo, Shanghai, Tianjin and Qingdao. Each quote depends on the handover point and confirmed trim."
             }
           }
         ]
@@ -164,6 +220,44 @@
     </section>
 
     <section class="wrap">
+      <section class="inspection" id="vin" aria-labelledby="vin-title">
+        <div id="faq">
+          <h2 id="vin-title">Can my forwarder inspect a car in China before I pay a deposit?</h2>
+          <p>Yes. Once Hangzhou Chemnitz confirms that a specific car is in the warehouse and available for sale, your chosen freight forwarder can inspect it before you pay a deposit. An inspection does not reserve the car.</p>
+          <details open>
+            <summary>What should my forwarder check?</summary>
+            <p>Match the 17-character VIN on the car to its records. Check the agreed trim, exterior colour and interior against photos of that same vehicle. Exchange full VINs and documents privately for verification. Check the doorjamb plate and odometer as well.</p>
+          </details>
+          <details>
+            <summary>Can we sign a pre-order contract before a VIN is assigned?</summary>
+            <p>Yes. We agree the trim and order terms and sign a contract that identifies the purchase as a pre-order. Once a specific car is allocated, we add its actual VIN to the contract. We never use another car’s VIN. Your forwarder can inspect the car once it reaches the agreed warehouse in China, before you pay the balance.</p>
+          </details>
+          <details>
+            <summary>When is the car reserved?</summary>
+            <p>We reserve the car once the deposit reaches us and release it to your forwarder after we receive the agreed vehicle payment.</p>
+          </details>
+          <details>
+            <summary>Where does handover take place, and who handles the import?</summary>
+            <p>We agree on a handover point in China and the trade term for each order. We use FOB only for sea shipments. The buyer or local importer arranges international freight, import clearance and certification, and pays destination duties and taxes.</p>
+          </details>
+          <details>
+            <summary>Can I share the supplier’s photos with buyers?</summary>
+            <p>Get permission first, including the channels and duration of use. Mark sample photos as illustrative, not proof of stock. Before posting, reconfirm the trim and availability of that exact car. Mask licence plates, full VINs and personal details.</p>
+          </details>
+        </div>
+        <aside>
+          <details>
+            <summary>Example dealer enquiry</summary>
+            <blockquote>We’re looking for three China-market Toyota Camry Hybrids for Baku. Which exact trims are available, are they in stock or on order, and where in China would you hand them over? Can our forwarder inspect before deposit? Which photos may we share with customers?</blockquote>
+            <p>This is a sample enquiry, not a stock offer. The buyer or their agent handles international transport and import formalities.</p>
+          </details>
+          <div class="inspection-links">
+            <a href="/vehicle-config-camry.html?powertrain=2.0-hybrid">Compare Camry 2.0 Hybrid trims</a>
+            <a href="/quote.html">Request a quote</a>
+          </div>
+        </aside>
+      </section>
+
       <div class="section-top">
         <div>
           <p class="eyebrow">01 / IN-DEPTH BRIEFINGS</p>
@@ -321,12 +415,8 @@
             <p>Under Notice Shang Mao Han [2025] No. 648 (effective January 1, 2026), exporting a Chinese-registered vehicle within 180 days (inclusive) of its initial registration date requires an OEM-stamped After-Sales Maintenance Service Confirmation Letter. Genuine used vehicles registered for more than 180 days follow the standard used-car export licence review using original Chinese registration certificates matched to the 17-digit VIN.</p>
           </div>
           <div class="faq-item">
-            <h3 id="vin" style="scroll-margin-top:100px">Can my appointed freight forwarder inspect the car in China before I wire funds?</h3>
-            <p>Yes. When a specific vehicle is physically in stock and available, your appointed forwarder in China can visit the warehouse to inspect the car, doorjamb nameplate, and 17-digit VIN even before you pay a deposit (note: inspection alone does not hold stock; reservation starts upon deposit receipt). For order-sourced vehicles, full forwarder VIN and condition inspection is supported at the agreed China handover point before balance settlement.</p>
-          </div>
-          <div class="faq-item">
             <h3>Which trade terms, handover ports, and trial order sizes are supported?</h3>
-            <p>Commercial dealers can begin with a 1-unit trial order under EXW, FCA, or FOB terms at the agreed China port — including Khorgos, Kashgar, Nansha, Ningbo, Shanghai, Tianjin, or Qingdao. Each quotation is built specifically for the chosen handover port and confirmed configuration.</p>
+            <p>Dealers can start with a one-unit trial order. We confirm EXW or FCA at the agreed location in China, or FOB at a named seaport. Land crossings include Khorgos and Kashgar. Sea options include Nansha, Ningbo, Shanghai, Tianjin and Qingdao. Each quote depends on the handover point and confirmed trim.</p>
           </div>
         </div>
       </div>

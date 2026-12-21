@@ -46,6 +46,31 @@
     .cta-panel .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
     .cta-panel .btn-row a{padding:13px 18px;font-size:13px;font-weight:700;border:1px solid #152a35}
     .cta-panel .btn-row a.red-btn{background:#b9362d;border-color:#b9362d;color:#fff}
+    .inspection{margin:0 0 36px;scroll-margin-top:100px;overflow-wrap:anywhere;text-align:start}
+    .inspection h2{margin:0 0 12px;font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:normal;color:#152a35}
+    .inspection p{margin:0 0 16px;color:#263640;font-size:16px;line-height:1.7}
+    .inspection details{border-top:1px solid #d6d9d3}
+    .inspection summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:700;line-height:1.45;color:#152a35}
+    .inspection summary::marker{color:#b9362d}
+    .inspection summary:hover,.inspection summary:focus-visible{text-decoration:underline;text-underline-offset:4px}
+    .inspection aside{margin-top:8px;padding:16px 20px;background:#fff;border-inline-start:4px solid #b9362d}
+    .inspection aside summary{padding:0 0 12px}
+    .inspection aside details{border:0}
+    .inspection blockquote{margin:2px 0 10px;line-height:1.65}
+    .inspection aside p{font-size:14px}
+    .inspection-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+    .inspection-links a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+    .inspection-links a:last-child{color:#fff;background:#152a35;padding:10px 16px;text-decoration:none;border-radius:4px}
+    .inspection-links a:last-child:hover{background:#b9362d}
+    .article-body{overflow-wrap:anywhere}
+    .stat-box h2{margin-top:0;font-size:22px}
+    .stat-box p{margin-bottom:0}
+    @media(max-width:680px){
+      .article-body .data-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+      .article-body .data-table,.article-body .data-table tbody,.article-body .data-table tr,.article-body .data-table td{display:block}
+      .article-body .data-table tr{border-block-start:3px solid #152a35}
+      .article-body .data-table td::before{content:attr(data-label);display:block;margin-bottom:4px;font-weight:700;color:#a9322a}
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -56,7 +81,7 @@
         "inLanguage": "fr",
         "headline": "Guide B2B Exportation Auto depuis la Chine (2026–2027) : TVA 13 % → 9 %, Règle des 180 Jours et Vérification VIN",
         "datePublished": "2026-11-27",
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-12-22",
         "author": {"@type": "Organization", "name": "Hangzhou Chemnitz International Trade Co., Ltd.", "url": "https://hzchemnitz.cn/"},
         "publisher": {"@type": "Organization", "name": "Hangzhou Chemnitz International Trade Co., Ltd.", "url": "https://hzchemnitz.cn/"},
         "mainEntityOfPage": "https://hzchemnitz.cn/fr/guides/guide-exportation-voitures-chine-2027-tva-180-jours-vin.html"
@@ -67,18 +92,58 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Qu’est-ce qui change le 1er avril 2027 pour l’exportation de véhicules électriques et hybrides rechargeables depuis la Chine ?",
+            "name": "Mon transitaire peut-il inspecter une voiture en Chine avant le versement de l’acompte ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Conformément à l’Annonce n° 29 de 2026 du ministère des Finances et de l’Administration fiscale d’État de Chine (publiée le 12 octobre 2026), le taux de remboursement de la TVA à l’exportation sur 67 lignes tarifaires de véhicules à énergies nouvelles (incluant les voitures électriques et hybrides rechargeables éligibles du chapitre 8703) passe de 13 % à 9 % à compter du 1er avril 2027, selon la Date d’exportation figurant sur la déclaration douanière chinoise."
+              "text": "Oui. Dès que Hangzhou Chemnitz confirme que le véhicule concerné est en entrepôt et disponible à la vente, le transitaire de votre choix peut l’inspecter avant le versement de l’acompte. L’inspection ne vaut pas réservation."
             }
           },
           {
             "@type": "Question",
-            "name": "Mon transitaire peut-il inspecter le véhicule en Chine avant le paiement ?",
+            "name": "Que vérifier sur place ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Oui. Pour un véhicule physiquement disponible en stock et non réservé, votre transitaire mandaté en Chine peut inspecter la voiture et vérifier le numéro VIN à 17 caractères à tout moment, y compris avant le versement de l’acompte (la réservation prend effet à réception de l’acompte). Pour les véhicules sur commande, l’inspection s’effectue avant le règlement du solde et l’enlèvement."
+              "text": "Comparez les 17 caractères du VIN du véhicule avec ses documents. Vérifiez la finition convenue, la couleur et l’habitacle à partir des photos du même véhicule. Échangez le VIN complet et les documents en privé, uniquement pour la vérification. Vérifiez aussi la plaque constructeur et le kilométrage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Peut-on signer le contrat de précommande avant de connaître le VIN ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Nous convenons de la finition et des conditions, puis signons un contrat qui précise qu’il s’agit d’une précommande. Dès qu’un véhicule vous est attribué, nous ajoutons son VIN réel au contrat. Nous n’utilisons jamais le VIN d’un autre véhicule. Votre transitaire peut l’inspecter dès son arrivée à l’entrepôt convenu en Chine, avant le règlement du solde."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quand la réservation prend-elle effet ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nous réservons le véhicule à réception de l’acompte et le remettons à votre transitaire après réception du règlement convenu."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Où a lieu la remise du véhicule et qui se charge de l’importation ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le lieu de remise en Chine et les conditions de livraison sont convenus pour chaque commande. Nous réservons le FOB au transport maritime. L’acheteur ou l’importateur local organise le transport international, le dédouanement à l’importation et l’homologation, et règle les droits et taxes à destination."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je transmettre les photos du fournisseur à mes clients ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Obtenez son accord sur les canaux et la durée d’utilisation. Précisez si les photos sont illustratives : elles ne prouvent pas la disponibilité. Avant publication, reconfirmez la finition et la disponibilité de ce véhicule. Masquez les plaques, le VIN complet et les données personnelles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qu’est-ce qui change le 1er avril 2027 pour l’exportation de véhicules électriques et hybrides rechargeables depuis la Chine ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Échéance fiscale du 1er avril 2027 en Chine : En vertu de l’Annonce n° 29 de 2026 du ministère des Finances et de l’Administration fiscale d’État (publiée le 12/10/2026), le remboursement de TVA à l’exportation sur 67 codes douaniers de véhicules à énergies nouvelles (EV et PHEV) passe de 13 % à 9 % le 1er avril 2027. La date retenue est exclusivement la Date d’exportation (出口日期) inscrite sur la déclaration en douane chinoise."
             }
           }
         ]
@@ -122,8 +187,47 @@
     </section>
 
     <article class="article-body">
+      <section class="inspection" id="vin" aria-labelledby="vin-title">
+        <div id="faq">
+          <h2 id="vin-title">Mon transitaire peut-il inspecter une voiture en Chine avant le versement de l’acompte ?</h2>
+          <p>Oui. Dès que Hangzhou Chemnitz confirme que le véhicule concerné est en entrepôt et disponible à la vente, le transitaire de votre choix peut l’inspecter avant le versement de l’acompte. L’inspection ne vaut pas réservation.</p>
+          <details open>
+            <summary>Que vérifier sur place ?</summary>
+            <p>Comparez les 17 caractères du VIN du véhicule avec ses documents. Vérifiez la finition convenue, la couleur et l’habitacle à partir des photos du même véhicule. Échangez le VIN complet et les documents en privé, uniquement pour la vérification. Vérifiez aussi la plaque constructeur et le kilométrage.</p>
+          </details>
+          <details>
+            <summary>Peut-on signer le contrat de précommande avant de connaître le VIN ?</summary>
+            <p>Oui. Nous convenons de la finition et des conditions, puis signons un contrat qui précise qu’il s’agit d’une précommande. Dès qu’un véhicule vous est attribué, nous ajoutons son VIN réel au contrat. Nous n’utilisons jamais le VIN d’un autre véhicule. Votre transitaire peut l’inspecter dès son arrivée à l’entrepôt convenu en Chine, avant le règlement du solde.</p>
+          </details>
+          <details>
+            <summary>Quand la réservation prend-elle effet ?</summary>
+            <p>Nous réservons le véhicule à réception de l’acompte et le remettons à votre transitaire après réception du règlement convenu.</p>
+          </details>
+          <details>
+            <summary>Où a lieu la remise du véhicule et qui se charge de l’importation ?</summary>
+            <p>Le lieu de remise en Chine et les conditions de livraison sont convenus pour chaque commande. Nous réservons le FOB au transport maritime. L’acheteur ou l’importateur local organise le transport international, le dédouanement à l’importation et l’homologation, et règle les droits et taxes à destination.</p>
+          </details>
+          <details>
+            <summary>Puis-je transmettre les photos du fournisseur à mes clients ?</summary>
+            <p>Obtenez son accord sur les canaux et la durée d’utilisation. Précisez si les photos sont illustratives : elles ne prouvent pas la disponibilité. Avant publication, reconfirmez la finition et la disponibilité de ce véhicule. Masquez les plaques, le VIN complet et les données personnelles.</p>
+          </details>
+        </div>
+        <aside>
+          <details>
+            <summary>Exemple de demande</summary>
+            <blockquote>Nous recherchons trois Toyota Camry Hybrid du marché chinois à destination de Bakou. Quelles finitions sont en stock ou sur commande ? Où les véhicules sont-ils remis en Chine ? Notre transitaire peut-il les inspecter avant l’acompte ? Quelles photos pouvons-nous transmettre aux clients ?</blockquote>
+            <p>Ceci est un exemple de demande, pas une offre de véhicules en stock. L’acheteur ou son agent gère le transport international et les formalités d’importation.</p>
+          </details>
+          <div class="inspection-links">
+            <a href="/fr/vehicle-config-camry.html?powertrain=2.0-hybrid">Comparer les finitions de la Camry 2.0 Hybrid</a>
+            <a href="/fr/quote.html">Demander un devis</a>
+          </div>
+        </aside>
+      </section>
+
       <div class="stat-box" id="nev-tax" style="scroll-margin-top:100px">
-        <strong>Échéance fiscale du 1er avril 2027 en Chine :</strong> En vertu de l’<strong>Annonce n° 29 de 2026</strong> du ministère des Finances et de l’Administration fiscale d’État (publiée le 12/10/2026), le remboursement de TVA à l’exportation sur <strong>67 codes douaniers de véhicules à énergies nouvelles (EV et PHEV)</strong> passe de <strong>13 % à 9 %</strong> le <strong>1er avril 2027</strong>. La date retenue est exclusivement la <strong>Date d’exportation (出口日期)</strong> inscrite sur la déclaration en douane chinoise.
+        <h2>Qu’est-ce qui change le 1er avril 2027 pour l’exportation de véhicules électriques et hybrides rechargeables depuis la Chine ?</h2>
+        <p><strong>Échéance fiscale du 1er avril 2027 en Chine :</strong> En vertu de l’<strong>Annonce n° 29 de 2026</strong> du ministère des Finances et de l’Administration fiscale d’État (publiée le 12/10/2026), le remboursement de TVA à l’exportation sur <strong>67 codes douaniers de véhicules à énergies nouvelles (EV et PHEV)</strong> passe de <strong>13 % à 9 %</strong> le <strong>1er avril 2027</strong>. La date retenue est exclusivement la <strong>Date d’exportation (出口日期)</strong> inscrite sur la déclaration en douane chinoise.</p>
       </div>
 
       <h2 id="180-day" style="scroll-margin-top:100px">1. Deux Filières Légales de Licence d’Exportation en Chine</h2>
@@ -139,21 +243,20 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Circuit A : Véhicules Neufs / Canal Autorisé</strong></td>
-            <td>Véhicules neufs d’usine ou expédiés via des opérateurs agréés</td>
-            <td>Licence d’exportation véhicule neuf ou filière constructeur (par exemple, la ligne 997 de l’Annexe 1 de la consultation publique MOFCOM 2027 associe Shandong Zhongrui et Hangzhou Chemnitz, sous réserve de la liste finale ; l’attestation après-vente constructeur exclut toute modification hors usine).</td>
+            <td data-label="Circuit en Chine"><strong>Circuit A : Véhicules Neufs / Canal Autorisé</strong></td>
+            <td data-label="Véhicules Concernés">Véhicules neufs d’usine ou expédiés via des opérateurs agréés</td>
+            <td data-label="Base Documentaire">Licence d’exportation véhicule neuf ou filière constructeur (par exemple, la ligne 997 de l’Annexe 1 de la consultation publique MOFCOM 2027 associe Shandong Zhongrui et Hangzhou Chemnitz, sous réserve de la liste finale ; l’attestation après-vente constructeur exclut toute modification hors usine).</td>
           </tr>
           <tr>
-            <td><strong>Circuit B : Véhicules d’Occasion Immatriculés &gt;180 Jours</strong></td>
-            <td>Voitures immatriculées en Chine depuis <strong>plus de 180 jours calendaires</strong></td>
-            <td>En deçà de 180 jours inclus, une attestation après-vente du constructeur est exigée. Au-delà de <strong>180 jours</strong>, le dossier suit la licence standard véhicule d’occasion avec contrôle du certificat d’immatriculation chinois original et du VIN à 17 caractères.</td>
+            <td data-label="Circuit en Chine"><strong>Circuit B : Véhicules d’Occasion Immatriculés &gt;180 Jours</strong></td>
+            <td data-label="Véhicules Concernés">Voitures immatriculées en Chine depuis <strong>plus de 180 jours calendaires</strong></td>
+            <td data-label="Base Documentaire">En deçà de 180 jours inclus, une attestation après-vente du constructeur est exigée. Au-delà de <strong>180 jours</strong>, le dossier suit la licence standard véhicule d’occasion avec contrôle du certificat d’immatriculation chinois original et du VIN à 17 caractères.</td>
           </tr>
         </tbody>
       </table>
 
-      <h2 id="vin" style="scroll-margin-top:100px">2. Inspection Physique du VIN à 17 Caractères Avant Paiement</h2>
+      <h2>2. Lieux de remise et formalités à destination</h2>
       <ul>
-        <li><strong>Contrôle à toute étape (même avant l’acompte sur stock disponible) :</strong> Lorsqu’un véhicule est physiquement disponible en entrepôt et libre, nous communiquons son VIN à 17 caractères et votre transitaire en Chine peut inspecter la voiture, la plaque constructeur et le kilométrage <strong>avant même le versement de l’acompte</strong> (seul l’acompte bloque la réservation).</li>
         <li><strong>Ports de remise au choix de l’acheteur :</strong> Nansha, Ningbo, Shanghai, Tianjin ou Qingdao pour le fret maritime (conteneur ou Ro-Ro FOB/FCA), ainsi que Khorgos ou Kashgar pour les corridors terrestres.</li>
         <li><strong>Conformité à destination :</strong> Les droits d’importation, taxes locales, limites d’âge et règles d’homologation dans le pays de destination doivent être vérifiés avant expédition par l’importateur et son déclarant en douane agréé.</li>
       </ul>
