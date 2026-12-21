@@ -27,12 +27,13 @@
   if (language) language.href = vehicleUrl(id, !zh, new URLSearchParams(location.search).get('trim'));
   const quote = new URL(pageUrl(zh ? 'quote-zh.html' : 'quote.html'), location.href);
   quote.searchParams.set('model', name);
-  document.querySelectorAll('[data-model-quote],.nav-quote').forEach(link => link.href = quote.href);
+  const batch = id === 'vehicle-config-aion-i60' && main.querySelector('#supply');
+  if (!batch) document.querySelectorAll('[data-model-quote],.nav-quote').forEach(link => link.href = quote.href);
   document.querySelector('#model-name').textContent = name;
   document.querySelector('#body-style').textContent = model.type || '—';
   document.querySelector('#brand-name').textContent = model.brand;
-  if (model.summary) document.querySelector('.vehicle-copy h1 + p').textContent = model.summary[zh?'zh':'en'];
-  if (model.listedTrim) document.querySelector('.vehicle-badge').textContent = t('CHEMNITZ / 中国市场车型 · 仅收录 ','CHEMNITZ / CHINA-MARKET MODEL · ')+model.listedTrim[zh?'zh':'en'];
+  if (!batch && model.summary) document.querySelector('.vehicle-copy h1 + p').textContent = model.summary[zh?'zh':'en'];
+  if (!batch && model.listedTrim) document.querySelector('.vehicle-badge').textContent = t('CHEMNITZ / 中国市场车型 · 仅收录 ','CHEMNITZ / CHINA-MARKET MODEL · ')+model.listedTrim[zh?'zh':'en'];
   if (presale) {
    const copy = document.querySelector('.vehicle-copy');
    copy.querySelector('.vehicle-badge').textContent = t('CHEMNITZ / 中国市场预售车型 · 仅顶配', 'CHEMNITZ / CHINA-MARKET PRESALE · TOP TRIM ONLY');
@@ -97,7 +98,7 @@
    for (const value of values) {const control = form.elements.namedItem(value.name); if (control) control.value = value.value;}
    existingForm.replaceWith(form);
   }
-  const {mountVariants} = await import('./vehicle-variants.js?v=20261116-six');
+  const {mountVariants} = await import(batch ? './vehicle-variants.js?v=20261221-r19' : './vehicle-variants.js?v=20261116-six');
   await mountVariants({id, name, zh});
   if (model.gallerySource?.url && (model.gallerySource.modelYear || model.gallerySource.referenceLabel)) {
    const imageSource = model.gallerySource;

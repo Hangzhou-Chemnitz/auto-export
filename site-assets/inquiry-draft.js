@@ -4,12 +4,12 @@
  if (window.ChemnitzInquiry) return;
  const TTL = 30 * 60 * 1000;
  const PREFIX = 'chemnitz:inquiry-draft:v1:';
- const FIELDS = ['model','customer','company','destination','quantity','email','phone','message','contact'];
+ const FIELDS = ['model','customer','company','destination','quantity','email','phone','message','contact','time'];
  const CONTACTS = Object.freeze({
   '8615625033581':'Chloe','8615913687692':'Natalie','8613640033268':'Darwin',
   '8618511445792':'Zeeshan','8613826126147':'Jacky','8619325504833':'Even'
  });
- const SCOPES = new Set(['quote','home','vehicle']);
+ const SCOPES = new Set(['quote','home','vehicle','i60']);
  const bound = new WeakSet();
  function localeOptions() {
   try {
@@ -51,7 +51,8 @@
   for (const [name,label] of Object.entries(labels)) {
    const value = String(data.get(name) || '').trim(); if (value) lines.push(label + ': ' + value);
   }
-  const url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(lines.join('\n'));
+  const body = options.compose ? options.compose() : lines.join('\n');
+  const url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(body);
   form.dataset.inquiryNavigating = 'true';
   let navigated = false;
   const navigate = () => { if (navigated) return; navigated = true; clearTimeout(timer); window.location.assign(url); };

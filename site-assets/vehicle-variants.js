@@ -97,7 +97,7 @@ export async function mountVariants({id,name,zh}) {
  function syncInquiry(model){
   selected.textContent=model;
   const quote=new URL(pageUrl(zh?'quote-zh.html':'quote.html'),location.href);quote.searchParams.set('model',model);
-  document.querySelectorAll('[data-model-quote],.nav-quote').forEach(a=>a.href=quote.href);
+  document.querySelectorAll('[data-model-quote],.nav-quote:not(.i60-quote)').forEach(a=>a.href=quote.href);
   document.querySelectorAll('[data-inquiry-model]').forEach(control=>control.value=model);
  }
  function showRange(){

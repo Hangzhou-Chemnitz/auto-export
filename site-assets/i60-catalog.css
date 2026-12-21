@@ -1,0 +1,63 @@
+.hero-copy .i60-tease {
+  display:flex; align-items:center; gap:15px; max-width:500px;
+  padding:10px; padding-inline-end:15px; margin-top:28px; background:#fff;
+  border:1px solid #deded8; border-radius:6px; overflow-wrap:anywhere; text-align:start;
+}
+.i60-tease:hover {border-color:#ca9a92; box-shadow:0 4px 18px #351d1410}
+.i60-tease img {flex:none; width:98px; height:70px; object-fit:cover; border-radius:3px}
+.i60-tease strong {display:flex; align-items:center; gap:10px; font-size:17px; line-height:1.2; flex-wrap:wrap}
+.i60-tease strong span {background:#f9eeea; color:#a32d23; font-size:11px; font-weight:600; line-height:1.45; padding:5px 9px; border-radius:4px}
+.i60-tease p {margin:5px 0 0; line-height:1.45; color:#556674; font-size:13px}
+.i60-tease b {margin-inline-start:auto; color:#b4362b; font-size:23px; font-weight:400}
+.hero-copy {padding-top:clamp(34px,3.7vw,63px); min-width:0}
+.hero-copy .intro {margin-bottom:0}
+.i60-tease + .hero-stats {margin-top:23px}
+.car[data-featured] .car-image > span,
+.catalog-card[data-featured] .catalog-photo > span {
+  background:#b4362b; color:white; font-weight:600; border-radius:3px;
+  left:auto; right:auto; inset-inline-start:12px; max-width:calc(100% - 24px);
+  line-height:1.4; letter-spacing:normal; overflow-wrap:anywhere;
+}
+.car[data-featured] .car-info p {line-height:1.5}
+.catalog-card[data-featured] {border-color:#dcbbb2; overflow-wrap:anywhere}
+.catalog-card[data-featured] h2 {margin-bottom:7px}
+.catalog-card[data-featured] p {line-height:1.6}
+.catalog-toolbar {flex-wrap:wrap; gap:13px}
+#i60-filter {
+  background:white; color:#ac3028; border:1px solid #d8c1b8; border-radius:4px;
+  font-size:13px; padding:7px 11px; margin-inline-end:auto; cursor:pointer;
+}
+#i60-filter span {font-weight:700; margin-inline-start:4px}
+#i60-filter:hover,#i60-filter[aria-pressed=true] {background:#ac3028; color:white; border-color:#ac3028}
+#i60-filter:disabled {cursor:default; opacity:.65}
+#catalog-order-note[hidden] {display:none}
+@media(max-width:900px) {
+  .hero-copy .i60-tease {gap:10px}
+  .i60-tease img {width:78px; height:64px}
+}
+@media(max-width:700px) {
+  .hero-copy {display:flex; flex-flow:column nowrap}
+  .hero-copy .i60-tease {order:2; width:100%; margin-top:18px; max-width:none}
+  .hero-copy .actions {order:3; margin-top:18px; gap:16px; flex-wrap:wrap}
+  .hero-copy .hero-stats {order:4}
+  .hero-copy .eyebrow {margin-bottom:18px}
+  .hero-copy h1 {font-size:clamp(32px,9.7vw,43px); margin-bottom:15px; letter-spacing:-1.4px}
+  [dir=rtl] .hero-copy h1 {letter-spacing:normal}
+  .hero-copy .intro {margin-top:0}
+  .i60-tease strong {gap:6px}
+  .i60-tease strong span {font-size:10px}
+  .i60-tease b {font-size:18px}
+  .i60-tease p {font-size:12px}
+  .catalog-toolbar {gap:8px}
+  .catalog-toolbar > a {flex-basis:100%}
+  .catalog-intro {padding-block:28px 15px}
+  .catalog-intro h1 {font-size:30px; line-height:1.13; margin:14px 0}
+  .catalog-intro p {font-size:14px}
+  .catalog-layout {padding-top:25px}
+  .catalog-filters label {margin-bottom:7px; min-width:0}
+}
+@media(max-width:410px) {
+  .hero-copy .i60-tease {padding:8px}
+  .i60-tease img {width:71px; height:65px}
+  .i60-tease strong {font-size:15px}
+}
