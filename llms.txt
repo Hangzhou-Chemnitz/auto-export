@@ -8,6 +8,8 @@ Current redesigned website with equivalent public pages in English, Chinese, Spa
 
 - [China Vehicle Export Policy & VIN Verification Guides Hub](https://hzchemnitz.cn/guides/)
 - [China NEV Export VAT Rebate Drops 13% to 9% on April 1, 2027 (MOF & STA Announcement 2026 No. 29)](https://hzchemnitz.cn/guides/china-nev-tax-rebate-2027-notice-29.html)
+- [China-spec RAV4, Monjaro PLUS and Camry Hybrid dealer guide to trims, VIN checks and handover (EN)](https://hzchemnitz.cn/guides/china-spec-rav4-monjaro-plus-camry-wholesale-buyer-guide.html)
+- [RAV4, Monjaro PLUS и Camry Hybrid из Китая — проверка комплектации, VIN и места передачи для дилеров (RU)](https://hzchemnitz.cn/ru/guides/vybor-rav4-monjaro-plus-camry-iz-kitaya-dlya-dilerov.html)
 - [Q1 2027 China NEV export order timeline and customs checklist (EN)](https://hzchemnitz.cn/guides/q1-2027-china-nev-export-order-timeline-checklist.html)
 - [График заказа электромобилей и гибридов из Китая на I квартал 2027 года (RU)](https://hzchemnitz.cn/ru/guides/grafik-zakaza-elektromobiley-iz-kitaya-q1-2027-nds.html)
 - [China 180-Day Used-Car Rule & Pre-Payment 17-Digit VIN Forwarder Verification](https://hzchemnitz.cn/guides/china-180-day-used-car-and-vin-verification-guide.html)
