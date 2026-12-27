@@ -143,8 +143,6 @@
    else{if(cards.length){const recent=document.createElement('div');recent.className='delivery-recent';recent.append(...cards);nodes.push(recent);}nodes.push(...baseline);}
    grid.replaceChildren(...nodes);
    if(home)sizeColumns();
-   let schema=document.getElementById('delivery-feed-schema');if(!schema){schema=document.createElement('script');schema.type='application/ld+json';schema.id='delivery-feed-schema';document.head.append(schema);}
-   schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':visible.map(item=>({'@type':'VideoObject',name:title(item),description:locale.description,thumbnailUrl:item.poster,uploadDate:item.uploadedAt,duration:'PT'+Math.ceil(item.duration)+'S',...(item.kind==='iframe'?{embedUrl:item.playback}:{contentUrl:item.playback})}))}).replace(/</g,'\\u003c');
    document.dispatchEvent(new CustomEvent('chemnitz:delivery-feed-updated',{detail:{count:items.length}}));
    last=signature;
    showStatus(items.length?'':'empty');
