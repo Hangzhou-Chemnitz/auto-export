@@ -93,7 +93,7 @@
     const initial = control.tagName === 'SELECT' ? ([...control.options].find(option => option.defaultSelected) || control.options[0])?.value : control.defaultValue;
     return control.value !== initial;
    }).map(control => ({name: control.name, value: control.value}));
-   const {createModelInquiry} = await import('./vehicle-inquiry.js?v=20261116-six');
+   const {createModelInquiry} = await import('./vehicle-inquiry.js?v=wholesale1231');
    const form = createModelInquiry({name, zh}); form._chemnitzRuntimeBound = true;
    for (const value of values) {const control = form.elements.namedItem(value.name); if (control) control.value = value.value;}
    existingForm.replaceWith(form);

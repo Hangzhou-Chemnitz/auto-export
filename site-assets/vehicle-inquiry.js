@@ -1,6 +1,6 @@
 // Keep model-page inquiries on the page until the customer opens WhatsApp.
 // Contacts match the existing dedicated quotation page; no backend submission.
-import './inquiry-draft.js';
+import './inquiry-draft.js?v=wholesale1231';
 const CONTACTS = [
  ['Chloe','8615625033581'],['Natalie','8615913687692'],
  ['Darwin','8613640033268'],['Zeeshan','8618511445792'],['Jacky','8613826126147']

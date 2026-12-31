@@ -1,6 +1,6 @@
 // Only loaded for the dedicated i60 batch path. Reuse the production consent,
 // contact routing, per-tab expiry and WhatsApp handoff with a separate draft.
-import './inquiry-draft.js?v=20261221-r19w';
+import './inquiry-draft.js?v=wholesale1231';
 
 const labels = {
   "zh": {
@@ -223,7 +223,7 @@ export function bindI60(form, params) {
 
   function compose() {
     const lines = [t.greeting, model + ' [R19-W]', t.tagline + ' · ' + t.route, t.exclude, '',
-      t.quantity + ' — ' + qty.value, t.dest + ' — ' + dest.value.trim(), t.time + ' — ' + time.value.trim()];
+      t.quantity + ' — ' + qty.value, t.dest + ' — ' + dest.value.trim(), t.time + ' — ' + time.value.trim(), 'Business type — ' + field('buyerType').value.trim()];
     for (const [name, label] of [['company',t.companyLabel],['message',t.remarksLabel]]) {
       const value = field(name).value.trim();
       if (value) lines.push(label + ' — ' + value);
@@ -263,7 +263,7 @@ export function bindI60(form, params) {
   form.addEventListener('submit', validate, true);
   form.querySelector('#preview-inquiry').addEventListener('click',()=>{
     validate();
-    if (![qty, dest, time].every(control=>control.reportValidity())) return;
+    if (![qty, dest, time, field('buyerType')].every(control=>control.reportValidity())) return;
     draft.value = compose();
     preview.hidden = false;
     note.textContent = '';

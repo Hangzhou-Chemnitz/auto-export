@@ -18,7 +18,7 @@
   const url = new URL(link.href,location.href); url.search = ''; url.hash = ''; link.href = url.href;
  });
  const ready = batch
-  ? import(new URL('i60-quote.js?v=20261221-r19w',script.src).href).then(module => {
+  ? import(new URL('i60-quote.js?v=wholesale1231',script.src).href).then(module => {
      module.bindI60(form,params);
      form.inert = false;
     }).catch(() => {
@@ -30,7 +30,7 @@
      form.hidden = true;
      form.before(retry);
     })
-  : import(new URL('inquiry-draft.js',script.src).href).then(() => window.ChemnitzInquiry.bind(form,options));
+  : import(new URL('inquiry-draft.js?v=wholesale1231',script.src).href).then(() => window.ChemnitzInquiry.bind(form,options));
  function pending(event) { event.preventDefault(); event.stopImmediatePropagation(); ready.then(() => {form.removeEventListener('submit',pending,true);form.requestSubmit();}); }
  form.addEventListener('submit',pending,true);
  ready.then(() => form.removeEventListener('submit',pending,true));

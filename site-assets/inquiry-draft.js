@@ -4,7 +4,7 @@
  if (window.ChemnitzInquiry) return;
  const TTL = 30 * 60 * 1000;
  const PREFIX = 'chemnitz:inquiry-draft:v1:';
- const FIELDS = ['model','customer','company','destination','quantity','email','phone','message','contact','time'];
+ const FIELDS = ['model','customer','company','destination','quantity','email','phone','message','contact','time','pickup','buyerType'];
  const CONTACTS = Object.freeze({
   '8615625033581':'Chloe','8615913687692':'Natalie','8613640033268':'Darwin',
   '8618511445792':'Zeeshan','8613826126147':'Jacky','8619325504833':'Even'
@@ -45,7 +45,7 @@
   const data = new FormData(form), number = String(data.get('contact') || '');
   if (!Object.prototype.hasOwnProperty.call(CONTACTS, number)) return;
   save(form, options.scope);
-  const labels = {model:'Model',customer:'Name',company:'Company',destination:'Destination',quantity:'Quantity',email:'Email',phone:'WhatsApp / Phone',message:'Additional requirements',...options.labels};
+  const labels = {model:'Model',customer:'Name',company:'Company',destination:'Destination',quantity:'Quantity',pickup:'China handover window',buyerType:'Business type',email:'Email',phone:'WhatsApp / Phone',message:'Additional requirements',...options.labels};
   if(options.modelLabel)labels.model=options.modelLabel;
   const lines = [options.greeting||'Hello Chemnitz, I would like an export quotation.'];
   for (const [name,label] of Object.entries(labels)) {
@@ -63,6 +63,28 @@
  function bind(form, options = {}) {
   if (!form || bound.has(form)) return;
   bound.add(form);
+  const words = {"en": ["Destination country / optional port", "Target pickup date in China", "Business type (dealer, importer…)"], "zh": ["目的国（可附港口）", "期望中国交车时间", "公司类型（车商、进口商等）"], "ru": ["Страна назначения и порт при наличии", "Срок получения в Китае", "Тип компании (дилер, импортёр)"], "ar": ["بلد الوجهة والميناء إن وجد", "موعد الاستلام المطلوب في الصين", "نوع الشركة (تاجر أو مستورد)"], "es": ["País de destino y puerto opcional", "Fecha de recogida en China", "Tipo de empresa (distribuidor, importador)"], "fr": ["Pays de destination et port éventuel", "Date de retrait souhaitée en Chine", "Type d’entreprise (revendeur, importateur)"]};
+  const [country, pickup, buyer] = words[document.documentElement.lang.split('-')[0]] || words.en;
+  const field = name => form.elements.namedItem(name);
+  const dest = field('destination');
+  if (dest) {
+   dest.pattern = '.*\\S.*';
+   dest.placeholder = country;
+   const label = dest.closest('label');
+   if (label?.firstChild?.nodeType === 3) label.firstChild.textContent = country + ' *';
+  }
+  if (field('model')?.tagName === 'INPUT') field('model').pattern = '.*\\S.*';
+  const anchor = field('quantity')?.closest('label') || field('time')?.closest('label');
+  for (const [name, text] of [['buyerType',buyer],['pickup',pickup]]) {
+   if (!anchor || field(name) || (name==='pickup' && field('time'))) continue;
+   const label=document.createElement('label'), input=document.createElement('input');
+   label.textContent=text+' *';
+   input.name=name; input.type='text'; input.required=true; input.maxLength=90;
+   input.pattern='.*\\S.*'; input.dir='auto'; input.style.minWidth='0';
+   label.append(input);
+   const row=anchor.closest('.form-row,.inquiry-form-row');
+   if (row) row.after(label); else anchor.after(label);
+  }
   options = Object.assign({scope:'quote',surface:'quote',zh:document.documentElement.lang.startsWith('zh')}, localeOptions(), options);
   const contact = form.elements.namedItem('contact');
   if (contact && contact.tagName === 'SELECT' && !Array.from(contact.options).some(option => option.value === '8619325504833')) {
